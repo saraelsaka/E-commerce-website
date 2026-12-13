@@ -80,4 +80,3 @@ The database has 27 tables, created either by the two migrations in `Voltix.Data
 
 - Prices are in Egyptian pounds.
 - The language switch in the header changes the interface, the messages the server writes and the form validation text.
-- Built by Sara Elsaka as a graduation project.
