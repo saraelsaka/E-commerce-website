@@ -1,0 +1,72 @@
+@model List<CartItem>
+@{
+    ViewData["Title"] = "Your cart";
+
+    decimal Subtotal = 0;
+
+    foreach (var item in Model)
+    {
+        Subtotal = Subtotal + (item.Product.Price * item.Quantity);
+    }
+}
+
+
+    <div class="container-xl vx-main">
+        <ul class="vx-crumbs"><li><a href="/"><span data-i18n="Home">Home</span></a></li><li><span data-i18n="Cart">Cart</span></li></ul>
+        <h1><span data-i18n="Your cart">Your cart</span></h1>
+        @if (TempData["CartMessage"] != null)
+        {
+            <div class="vx-note is-warn">@TempData["CartMessage"]</div>
+        }
+        <div class="row g-3 g-lg-4 mt-1">
+            <div class="col-12 col-lg-8">
+                <div class="vx-panel">
+                    @foreach (var item in Model)
+                    {
+                        var image = item.Product.Images.FirstOrDefault(x => x.IsPrimary) ?? item.Product.Images.FirstOrDefault();
+                        var imageUrl = image != null ? "/" + image.Url : "/assets/img/p-macbook-neo-13.jpg";
+                        var lineTotal = item.Product.Price * item.Quantity;
+                        <div class="vx-line" data-line data-price="@item.Product.Price">
+                            <div class="vx-line-img"><img src="@imageUrl" alt="@item.Product.Name" loading="lazy"></div>
+                            <div class="vx-line-main">
+                                <span class="vx-brand">@item.Product.Brand.Name · <span data-i18n="@item.Product.Category.Name">@item.Product.Category.Name</span></span>
+                                <strong>@item.Product.Name</strong>
+                                <span class="vx-muted"><span class="vx-num">@item.Product.Price.ToString("N0") LE</span> <span data-i18n="each">each</span></span>
+                                <span class="vx-muted small">@item.Product.StockQty <span data-i18n="left in stock">left in stock</span></span>
+                                @if (item.Quantity > item.Product.StockQty)
+                                {
+                                    <span class="vx-note is-warn py-1 px-2 small mb-0"><span data-i18n="This line is more than the stock. Lower it before checkout.">This line is more than the stock. Lower it before checkout.</span></span>
+                                }
+                            </div>
+                            <div class="vx-line-qty">
+                                <form method="post" action="/Cart/Update" style="display:contents">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                                    <div class="vx-qty sm" data-qty data-max="@item.Product.StockQty">
+                                        <button type="submit" name="quantity" value="@(item.Quantity > 1 ? item.Quantity - 1 : 1)" data-qty-dec aria-label="One fewer"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
+                                        <span data-qty-value>@item.Quantity</span>
+                                        <button type="submit" name="quantity" value="@(item.Quantity + 1)" data-qty-inc aria-label="One more" disabled="@(item.Quantity >= item.Product.StockQty)"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg></button>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="vx-line-total" data-line-total><span class="vx-num">@lineTotal.ToString("N0") LE</span></div>
+                            <form method="post" action="/Cart/Remove" style="display:contents">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                                <button type="submit" class="vx-remove" aria-label="Remove @item.Product.Name"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5h9M6 5V3.4h4V5M5 5l.6 8h4.8L11 5"/></svg></button>
+                            </form>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="col-12 col-lg-4">
+<aside class="vx-panel vx-summary">
+    <h3><span data-i18n="Order summary">Order summary</span></h3>
+    <div class="vx-sum-row"><span><span data-i18n="Subtotal">Subtotal</span></span><span data-subtotal><span class="vx-num">@Subtotal.ToString("N0") LE</span></span></div>
+    <div class="vx-sum-row"><span><span data-i18n="Delivery">Delivery</span></span><span><span data-i18n="Free">Free</span></span></div>
+    <div class="vx-sum-row is-total"><span><span data-i18n="Total">Total</span></span><span data-total><span class="vx-num">@Subtotal.ToString("N0") LE</span></span></div>
+    <div class="vx-pay-row"><span><span data-i18n="Cash on delivery">Cash on delivery</span></span></div>
+<a class="btn btn-vx w-100" href="/Orders/Checkout"><span data-i18n="Proceed to checkout">Proceed to checkout</span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5"/></svg></a>
+</aside>            </div>
+        </div>
+    </div>

@@ -1,0 +1,80 @@
+@model List<PromoCode>
+@{
+    ViewData["Title"] = "Promo codes";
+    Layout = "_AdminLayout";
+    ViewBag.Active = "PromoCodes";
+}
+
+            <div class="vx-toolbar">
+                <span class="vx-muted">@Model.Count <span data-i18n="codes">codes</span></span>
+                <a class="btn btn-vx btn-sm" href="/AdminPromoCodes/Create"><span data-i18n="New code">New code</span></a>
+            </div>
+            <div class="vx-panel is-flush">
+                <div class="vx-scroll">
+                    <table class="vx-table vx-table-stack">
+                        <thead>
+                            <tr>
+                                <th scope="col"><span data-i18n="Code">Code</span></th>
+                                <th scope="col"><span data-i18n="Percent off">Percent off</span></th>
+                                <th scope="col"><span data-i18n="Used">Used</span></th>
+                                <th scope="col"><span data-i18n="Expires">Expires</span></th>
+                                <th scope="col"><span data-i18n="Status">Status</span></th>
+                                <th scope="col"><span class="visually-hidden"><span data-i18n="Edit">Edit</span></span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var code in Model)
+                        {
+                            <tr>
+                                <td data-label="Code"><strong>@code.Code</strong></td>
+                                <td data-label="Percent off">@code.PercentOff%</td>
+                                <td data-label="Used">@code.UsedCount</td>
+                                <td data-label="Expires">
+                                    @if (code.ExpiresAt == null)
+                                    {
+                                        <span data-i18n="No expiry">No expiry</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="vx-num">@code.ExpiresAt.Value.ToString("d MMM yyyy")</span>
+                                    }
+                                </td>
+                                <td data-label="Status">
+                                    @if (code.IsActive)
+                                    {
+                                        <span class="badge badge-vx-green"><span data-i18n="Active">Active</span></span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge"><span data-i18n="Stopped">Stopped</span></span>
+                                    }
+                                </td>
+                                <td class="vx-td-end">
+                                    <span class="vx-row-actions">
+                                        <form method="post" action="/AdminPromoCodes/Toggle">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@code.PromoCodeId" />
+                                            <button type="submit" class="btn btn-vx-outline btn-sm">
+                                                @if (code.IsActive)
+                                                {
+                                                    <span data-i18n="Stop">Stop</span>
+                                                }
+                                                else
+                                                {
+                                                    <span data-i18n="Start">Start</span>
+                                                }
+                                            </button>
+                                        </form>
+                                        <form method="post" action="/AdminPromoCodes/Delete">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@code.PromoCodeId" />
+                                            <button type="submit" class="btn btn-vx-quiet btn-sm"><span data-i18n="Delete">Delete</span></button>
+                                        </form>
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </div>

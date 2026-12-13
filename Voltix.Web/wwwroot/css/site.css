@@ -1,0 +1,39 @@
+/* the small things the Voltix stylesheet does not have */
+
+.vx-toast {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 2000;
+    background: #2F5D50;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    opacity: 1;
+    transition: opacity 0.6s;
+}
+
+.vx-toast-error {
+    background: #B42318;
+}
+
+.vx-stat {
+    background: #fff;
+    border: 1px solid #E6E4DF;
+    border-radius: 10px;
+    padding: 16px 18px;
+    height: 100%;
+}
+
+.vx-stat-value {
+    font-size: 26px;
+    font-weight: 700;
+    display: block;
+    margin-top: 4px;
+}
+
+.vx-admin-nav a {
+    margin-inline-end: 14px;
+}

@@ -1,0 +1,79 @@
+@model AdminProductViewModel
+@{
+    ViewData["Title"] = "New product";
+    Layout = "_AdminLayout";
+    ViewBag.Active = "Products";
+
+    var Categories = ViewBag.Categories as List<Category>;
+    var Brands = ViewBag.Brands as List<Brand>;
+    string FormAction = "/AdminProducts/Create";
+}
+
+            <form class="row g-3" method="post" action="@FormAction">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="ProductId" />
+                <div class="col-12 col-lg-8">
+                    <div class="vx-panel">
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="Name"><span data-i18n="Product name">Product name</span></label>
+                            <input class="form-control" asp-for="Name" type="text" placeholder="HP OmniBook 3 14">
+                            <span class="text-danger small" asp-validation-for="Name"></span>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label" asp-for="CategoryId"><span data-i18n="Category">Category</span></label>
+                                <select class="form-select" asp-for="CategoryId">
+                                    @foreach (var category in Categories)
+                                    {
+                                        <option value="@category.CategoryId">@category.Name</option>
+                                    }
+                                </select>
+                                <span class="text-danger small" asp-validation-for="CategoryId"></span>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label" asp-for="BrandId"><span data-i18n="Brand">Brand</span></label>
+                                <select class="form-select" asp-for="BrandId">
+                                    @foreach (var brand in Brands)
+                                    {
+                                        <option value="@brand.BrandId">@brand.Name</option>
+                                    }
+                                </select>
+                                <span class="text-danger small" asp-validation-for="BrandId"></span>
+                            </div>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label" asp-for="Price"><span data-i18n="Price, LE">Price, LE</span></label>
+                                <input class="form-control" asp-for="Price" type="number" step="1" placeholder="51999">
+                                <span class="text-danger small" asp-validation-for="Price"></span>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label" asp-for="StockQty"><span data-i18n="Stock">Stock</span></label>
+                                <input class="form-control" asp-for="StockQty" type="number" step="1" placeholder="9">
+                                <span class="text-danger small" asp-validation-for="StockQty"></span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="Description"><span data-i18n="Description">Description</span></label>
+                            <textarea class="form-control" asp-for="Description" rows="4" placeholder="Intel Core Ultra 5, 14-inch, 512 GB SSD, 16 GB RAM, Windows 11, glacier silver."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <aside class="vx-panel">
+                        <h3><span data-i18n="Product image">Product image</span></h3>
+                        <div class="mb-2">
+                            <label class="form-label" asp-for="ImageUrl"><span data-i18n="Image file">Image file</span></label>
+                            <input class="form-control" asp-for="ImageUrl" type="text" placeholder="assets/img/p-hp-omnibook-3.jpg">
+                            <span class="vx-muted small">أدخل مسار صورة موجودة في المجلد assets/img.</span>
+                        </div>
+                        <div class="vx-upload-preview"><img src="/assets/img/p-hp-omnibook-3.jpg" alt="Product photo on a plain background"></div>
+                    </aside>
+                </div>
+                <div class="col-12">
+                    <div class="vx-form-actions">
+                        <button type="submit" class="btn btn-vx"><span data-i18n="Save product">Save product</span></button>
+                        <a class="btn btn-vx-quiet" href="/AdminProducts"><span data-i18n="Cancel">Cancel</span></a>
+                    </div>
+                </div>
+            </form>

@@ -1,0 +1,72 @@
+@{
+    string FormTitle = "Add address";
+    string FormAction = "/Addresses/Create";
+}
+
+@model AddressFormViewModel
+@{
+    ViewData["Title"] = FormTitle;
+}
+
+    <div class="container-xl vx-main">
+        <ul class="vx-crumbs"><li><a href="/Addresses"><span data-i18n="My addresses">My addresses</span></a></li><li>@FormTitle</li></ul>
+        <h1>@FormTitle</h1>
+        <div class="row g-3 mt-1">
+            <div class="col-12 col-lg-7">
+                <form class="vx-panel" method="post" action="@FormAction">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="AddressId" />
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" asp-for="Label"><span data-i18n="Address label">Address label</span></label>
+                            <input class="form-control" asp-for="Label" type="text" placeholder="Home">
+                            <span class="text-danger small" asp-validation-for="Label"></span>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" asp-for="RecipientName"><span data-i18n="Recipient name">Recipient name</span></label>
+                            <input class="form-control" asp-for="RecipientName" type="text">
+                            <span class="text-danger small" asp-validation-for="RecipientName"></span>
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" asp-for="Phone"><span data-i18n="Phone">Phone</span></label>
+                            <input class="form-control" asp-for="Phone" type="tel">
+                            <span class="text-danger small" asp-validation-for="Phone"></span>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" asp-for="GovernorateId"><span data-i18n="Governorate">Governorate</span></label>
+                            <select class="form-select" asp-for="GovernorateId">
+                                <option value="0">اختر المحافظة</option>
+                                @foreach (var governorate in Model.Governorates)
+                                {
+                                    <option value="@governorate.GovernorateId">@governorate.Name</option>
+                                }
+                            </select>
+                            <span class="text-danger small" asp-validation-for="GovernorateId"></span>
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" asp-for="Street"><span data-i18n="Street and building">Street and building</span></label>
+                            <input class="form-control" asp-for="Street" type="text">
+                            <span class="text-danger small" asp-validation-for="Street"></span>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" asp-for="City"><span data-i18n="City">City</span></label>
+                            <input class="form-control" asp-for="City" type="text">
+                            <span class="text-danger small" asp-validation-for="City"></span>
+                        </div>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" asp-for="IsDefault" type="checkbox">
+                        <label class="form-check-label" asp-for="IsDefault"><span data-i18n="Use this as my default address">Use this as my default address</span></label>
+                    </div>
+                    <div class="vx-form-actions">
+                        <button type="submit" class="btn btn-vx"><span data-i18n="Save address">Save address</span></button>
+                        <a class="btn btn-vx-quiet" href="/Addresses"><span data-i18n="Cancel">Cancel</span></a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>

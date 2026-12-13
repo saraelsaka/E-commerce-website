@@ -1,0 +1,105 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "My profile";
+}
+
+    <div class="container-xl vx-main">
+        <ul class="vx-crumbs"><li><span data-i18n="Account">Account</span></li><li><span data-i18n="My profile">My profile</span></li></ul>
+        <h1><span data-i18n="My profile">My profile</span></h1>
+        <div class="row g-3 mt-1">
+            <div class="col-12 col-lg-7">
+                <form class="vx-panel" method="post" action="/Profile">
+                    @Html.AntiForgeryToken()
+                    <h3><span data-i18n="Your details">Your details</span></h3>
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" asp-for="FirstName"><span data-i18n="First name">First name</span></label>
+                            <input class="form-control" asp-for="FirstName" type="text">
+                            <span class="text-danger small" asp-validation-for="FirstName"></span>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" asp-for="LastName"><span data-i18n="Last name">Last name</span></label>
+                            <input class="form-control" asp-for="LastName" type="text">
+                            <span class="text-danger small" asp-validation-for="LastName"></span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" asp-for="Email"><span data-i18n="Email">Email</span></label>
+                        <input class="form-control" asp-for="Email" type="email" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" asp-for="Phone"><span data-i18n="Phone">Phone</span></label>
+                        <input class="form-control" asp-for="Phone" type="tel">
+                    </div>
+                    <button type="submit" class="btn btn-vx"><span data-i18n="Save changes">Save changes</span></button>
+                </form>
+            </div>
+            <div class="col-12 col-lg-5">
+                <form class="vx-panel" method="post" action="/Profile/ChangePassword">
+                    @Html.AntiForgeryToken()
+                    <h3><span data-i18n="Change password">Change password</span></h3>
+                    <div class="mb-3">
+                        <label class="form-label" for="current-password"><span data-i18n="Current password">Current password</span></label>
+                        <input class="form-control" id="current-password" name="CurrentPassword" type="password">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="next-password"><span data-i18n="New password">New password</span></label>
+                        <input class="form-control" id="next-password" name="NewPassword" type="password" placeholder="At least 8 characters">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="repeat-password"><span data-i18n="Confirm new password">Confirm new password</span></label>
+                        <input class="form-control" id="repeat-password" name="ConfirmPassword" type="password" placeholder="Repeat the new password">
+                    </div>
+                    <button type="submit" class="btn btn-vx-outline"><span data-i18n="Update password">Update password</span></button>
+                </form>
+            </div>
+        </div>
+        <section class="vx-section" id="my-orders">
+            <div class="vx-section-head">
+                <h2><span data-i18n="My orders">My orders</span></h2>
+                <a class="vx-link" href="/Orders"><span data-i18n="All orders">All orders</span></a>
+            </div>
+            @if (Model.Orders.Count == 0)
+            {
+                <div class="vx-panel">
+                    <p class="vx-muted mb-2"><span data-i18n="You have not placed an order yet.">You have not placed an order yet.</span></p>
+                    <a class="btn btn-vx btn-sm" href="/Products"><span data-i18n="Start shopping">Start shopping</span></a>
+                </div>
+            }
+            else
+            {
+                <div class="vx-panel is-flush vx-scroll">
+                    <table class="vx-table vx-table-stack">
+                        <thead>
+                            <tr>
+                                <th scope="col"><span data-i18n="Order">Order</span></th>
+                                <th scope="col"><span data-i18n="Date">Date</span></th>
+                                <th scope="col"><span data-i18n="Items">Items</span></th>
+                                <th scope="col"><span data-i18n="Status">Status</span></th>
+                                <th scope="col"><span data-i18n="Total">Total</span></th>
+                                <th scope="col"><span class="visually-hidden"><span data-i18n="View">View</span></span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var order in Model.Orders)
+                        {
+                            var badge = "badge ";
+                            if (order.Status.Name == "Pending") { badge = "badge badge-vx-amber"; }
+                            if (order.Status.Name == "Processing") { badge = "badge badge-vx-amber"; }
+                            if (order.Status.Name == "Shipped") { badge = "badge badge-vx-blue"; }
+                            if (order.Status.Name == "Cancelled") { badge = "badge badge-vx-red"; }
+                            <tr>
+                                <td data-label="Order"><strong>@order.OrderNumber</strong></td>
+                                <td data-label="Date"><span class="vx-num">@order.PlacedAt.ToString("d MMM yyyy")</span></td>
+                                <td data-label="Items">@order.Items.Count</td>
+                                <td data-label="Status"><span class="@badge"><span data-i18n="@order.Status.Name">@order.Status.Name</span></span></td>
+                                <td data-label="Total"><strong><span class="vx-num">@order.Total.ToString("N0") LE</span></strong></td>
+                                <td class="vx-td-end"><a class="vx-link sm" href="/Orders/Details/@order.OrderId"><span data-i18n="View">View</span></a></td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </section>
+    </div>

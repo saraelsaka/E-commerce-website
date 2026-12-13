@@ -1,0 +1,65 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Create account";
+}
+
+    <div class="container-xl vx-main" style="max-width:960px">
+        <div class="vx-auth">
+            <div class="vx-auth-form">
+                <h1><span data-i18n="Create your account">Create your account</span></h1>
+                <span class="vx-muted"><span data-i18n="One account for orders, addresses and the wishlist.">One account for orders, addresses and the wishlist.</span></span>
+                <form method="post" action="/Account/Register">
+                    @Html.AntiForgeryToken()
+                    <div class="text-danger small mb-2" asp-validation-summary="ModelOnly"></div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" asp-for="FirstName"><span data-i18n="First name">First name</span></label>
+                            <input class="form-control" asp-for="FirstName" type="text">
+                            <span class="text-danger small" asp-validation-for="FirstName"></span>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" asp-for="LastName"><span data-i18n="Last name">Last name</span></label>
+                            <input class="form-control" asp-for="LastName" type="text">
+                            <span class="text-danger small" asp-validation-for="LastName"></span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" asp-for="Email"><span data-i18n="Email">Email</span></label>
+                        <input class="form-control" asp-for="Email" type="email">
+                        <span class="text-danger small" asp-validation-for="Email"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" asp-for="Phone"><span data-i18n="Phone">Phone</span></label>
+                        <input class="form-control" asp-for="Phone" type="tel">
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" asp-for="Password"><span data-i18n="Password">Password</span></label>
+                            <input class="form-control" asp-for="Password" type="password">
+                            <span class="text-danger small" asp-validation-for="Password"></span>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" asp-for="ConfirmPassword"><span data-i18n="Confirm password">Confirm password</span></label>
+                            <input class="form-control" asp-for="ConfirmPassword" type="password">
+                            <span class="text-danger small" asp-validation-for="ConfirmPassword"></span>
+                        </div>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="terms" required>
+                        <label class="form-check-label" for="terms"><span data-i18n="I accept the terms and the 14-day return policy">I accept the terms and the 14-day return policy</span></label>
+                    </div>
+                    <button type="submit" class="btn btn-vx w-100 mt-2"><span data-i18n="Create account">Create account</span></button>
+                </form>
+                <div class="vx-auth-foot"><span data-i18n="Already have an account?">Already have an account?</span> <a class="vx-link" href="/Account/Login"><span data-i18n="Sign in">Sign in</span></a></div>
+            </div>
+            <div class="vx-auth-photo">
+                <img src="/assets/img/scene-audio.jpg" alt="A headset, a keyboard and a mouse on a desk" loading="lazy">
+                <span class="vx-auth-scrim"></span>
+                <div class="vx-auth-quote">
+                    <span class="vx-kicker">Voltix</span>
+                    <strong><span data-i18n="Technology. Delivered.">Technology. Delivered.</span></strong>
+                    <span><span data-i18n="Order today, and we will call before the courier reaches your door.">Order today, and we will call before the courier reaches your door.</span></span>
+                </div>
+            </div>
+        </div>
+    </div>

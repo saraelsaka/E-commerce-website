@@ -1,0 +1,66 @@
+@model List<Product>
+@{
+    ViewData["Title"] = "Products";
+    Layout = "_AdminLayout";
+    ViewBag.Active = "Products";
+}
+
+            <div class="vx-toolbar">
+                <label class="vx-search">
+                    <span class="vx-search-icon"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="4.5"/><path d="M11 11l3.5 3.5"/></svg></span>
+                    <input class="vx-search-input" type="search" placeholder="Search products" data-i18n-ph="Search products" data-table-search="#products-table">
+                </label>
+                <a class="btn btn-vx btn-sm" href="/AdminProducts/Create"><span data-i18n="New product">New product</span></a>
+            </div>
+            <div class="vx-panel is-flush">
+                <div class="vx-scroll">
+                    <table class="vx-table vx-table-stack" id="products-table" data-sort-table>
+                        <thead>
+                            <tr>
+                                <th scope="col"><span data-i18n="Product">Product</span></th>
+                                <th scope="col"><span data-i18n="Category">Category</span></th>
+                                <th scope="col" data-sort="number"><span data-i18n="Price">Price</span></th>
+                                <th scope="col" data-sort="number"><span data-i18n="Stock">Stock</span></th>
+                                <th scope="col"><span data-i18n="Status">Status</span></th>
+                                <th scope="col"><span class="visually-hidden"><span data-i18n="Edit">Edit</span></span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var product in Model)
+                        {
+                            var image = product.Images.FirstOrDefault();
+                            var imageUrl = image != null ? "/" + image.Url : "/assets/img/p-macbook-neo-13.jpg";
+                            <tr>
+                                <td data-label="Product"><span class="vx-cell-prod">
+    <img src="@imageUrl" alt="@product.Name" loading="lazy">
+    <span><strong>@product.Name</strong><em>@product.Brand.Name</em></span>
+</span></td>
+                                <td data-label="Category"><span data-i18n="@product.Category.Name">@product.Category.Name</span></td>
+                                <td data-label="Price" data-sort-value="@product.Price"><span class="vx-num">@product.Price.ToString("N0") LE</span></td>
+                                <td data-label="Stock" data-sort-value="@product.StockQty">@product.StockQty</td>
+                                <td data-label="Status">
+                                    @if (product.StockQty <= 5)
+                                    {
+                                        <span class="badge badge-vx-amber"><span data-i18n="Low stock">Low stock</span></span>
+                                    }
+                                    else if (product.IsActive)
+                                    {
+                                        <span class="badge "><span data-i18n="Active">Active</span></span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-vx-red"><span data-i18n="Hidden">Hidden</span></span>
+                                    }
+                                </td>
+                                <td class="vx-td-end">
+                                    <span class="vx-row-actions">
+                                        <a class="btn btn-vx-outline btn-sm" href="/AdminProducts/Edit/@product.ProductId"><span data-i18n="Edit">Edit</span></a>
+                                        <a class="vx-icon-btn" href="/AdminProducts/Delete/@product.ProductId" aria-label="Delete" data-i18n-aria="Delete"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5h9M6 5V3.4h4V5M5 5l.6 8h4.8L11 5"/></svg></a>
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </div>

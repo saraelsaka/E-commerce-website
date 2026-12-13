@@ -1,0 +1,83 @@
+@model ProductListViewModel
+@{
+    ViewData["Title"] = Model.Category ?? "Products";
+
+    string ProductImage(Product product)
+    {
+        var image = product.Images.FirstOrDefault(i => i.IsPrimary) ?? product.Images.FirstOrDefault();
+        return image != null ? "/" + image.Url : "/assets/img/p-macbook-neo-13.jpg";
+    }
+
+    bool IsSaved(int productId)
+    {
+        return Model.WishlistIds.Contains(productId);
+    }
+}
+
+
+    <div class="container-xl vx-main">
+        <ul class="vx-crumbs"><li><a href="/"><span data-i18n="Home">Home</span></a></li><li><span data-i18n="Products">Products</span></li></ul>
+        <div class="vx-shop">
+            <partial name="_ProductFilters" model="Model" />
+
+            <div>
+                <div class="vx-list-head">
+                    <div>
+                        <h1><span data-cat-title data-i18n="@(Model.Category ?? "All products")"><span data-i18n="@(Model.Category ?? "All products")">@(Model.Category ?? "All products")</span></span></h1>
+                        <span class="vx-muted"><span data-products-count>@Model.Products.Count</span> <span data-i18n="products">products</span></span>
+                    </div>
+                    <label class="vx-sort"><span data-i18n="Sort">Sort</span>
+                        <select class="form-select">
+                            <option value="newest"><span data-i18n="Newest first">Newest first</span></option>
+                            <option value="asc"><span data-i18n="Price, low to high">Price, low to high</span></option>
+                            <option value="desc"><span data-i18n="Price, high to low">Price, high to low</span></option>
+                            <option value="name"><span data-i18n="Name">Name</span></option>
+                        </select>
+                    </label>
+                </div>
+<div class="row g-2 g-md-3 row-cols-2 row-cols-md-3" data-product-grid>
+@foreach (var product in Model.Products)
+{
+<div class="col">
+    <article class="vx-product" data-product-card data-category="@product.Category.Name" data-name="@product.Name">
+        <div class="vx-product-photo">
+            <a href="/Products/Details/@product.ProductId" aria-label="@product.Name">
+                <img src="@ProductImage(product)" alt="@product.Name" loading="lazy">
+            </a>
+            <button type="button" class="vx-wish @(IsSaved(product.ProductId) ? "is-on" : "")" data-wish="@product.ProductId" aria-pressed="@(IsSaved(product.ProductId) ? "true" : "false")" aria-label="Add @product.Name to wishlist"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.4S2.8 10.4 2.8 6.9A2.9 2.9 0 0 1 8 5a2.9 2.9 0 0 1 5.2 1.9c0 3.5-5.2 6.5-5.2 6.5z"/></svg></button>
+        </div>
+        <div class="vx-product-body">
+            <span class="vx-brand">@product.Brand.Name</span>
+            <a class="vx-product-name" href="/Products/Details/@product.ProductId">@product.Name</a>
+            @if (product.ReviewCount > 0)
+            {
+                <span class="vx-stars sm"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 2.6l1.7 3.5 3.8.5-2.8 2.6.7 3.8L8 11.2l-3.4 1.8.7-3.8L2.5 6.6l3.8-.5z"/></svg>@product.RatingAvg.ToString("0.0") <span class="vx-muted">(@product.ReviewCount)</span></span>
+            }
+            <span class="vx-price"><span class="vx-num">@product.Price.ToString("N0") LE</span></span>
+            <form method="post" action="/Cart/Add">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="productId" value="@product.ProductId" />
+<div class="vx-step" data-step-box>
+                                    <button type="button" class="vx-step-btn" data-step="-1" aria-label="One fewer">&minus;</button>
+                                    <input class="vx-step-input" type="number" name="quantity" value="1" min="1" max="@(product.StockQty > 0 ? product.StockQty : 1)" aria-label="Quantity">
+                                    <button type="button" class="vx-step-btn" data-step="1" aria-label="One more">+</button>
+                                </div>
+                                
+                <button type="submit" class="btn btn-vx btn-sm" data-add="@product.ProductId" data-added="Added to cart" disabled="@(product.StockQty <= 0)"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg><span data-i18n="Add to cart">Add to cart</span></button>
+            </form>
+        </div>
+    </article>
+</div>
+}
+</div>                <nav class="vx-pager" aria-label="Pages" data-pager>
+                    <ul class="pagination mb-0"></ul>
+                </nav>
+                <div class="vx-empty mt-4 d-none" data-empty-state>
+                    <svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5h11v7h-11z"/><path d="M2.5 5.5L8 3l5.5 2.5M8 5.5v7"/></svg>
+                    <strong><span data-i18n="No products match">No products match</span></strong>
+                    <span><span data-i18n="Try a shorter search or clear the filters.">Try a shorter search or clear the filters.</span></span>
+                    <button type="button" class="btn btn-vx-outline btn-sm"><span data-i18n="Clear filters">Clear filters</span></button>
+                </div>
+            </div>
+        </div>
+    </div>

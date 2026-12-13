@@ -1,0 +1,46 @@
+@model List<Address>
+@{
+    ViewData["Title"] = "My addresses";
+}
+
+    <div class="container-xl vx-main">
+        <div class="vx-list-head">
+            <div>
+                <h1><span data-i18n="My addresses">My addresses</span></h1>
+                <span class="vx-muted">@Model.Count <span data-i18n="saved">saved</span></span>
+            </div>
+            <a class="btn btn-vx btn-sm" href="/Addresses/Create"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg><span data-i18n="Add address">Add address</span></a>
+        </div>
+        <div class="vx-addr-grid">
+            @foreach (var address in Model)
+            {
+                <article class="vx-addr">
+                    <div class="vx-addr-head">
+                        <strong><span data-i18n="@address.Label">@address.Label</span></strong>
+                        @if (address.IsDefault)
+                        {
+                            <span class="badge"><span data-i18n="Default">Default</span></span>
+                        }
+                    </div>
+                    <p>@address.RecipientName<br>@address.Street, @address.City<br>@address.Phone</p>
+                    <div class="vx-addr-actions">
+                        <a class="btn btn-vx-outline btn-sm" href="/Addresses/Edit/@address.AddressId"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.2l2.3 2.3-6.4 6.4-2.6.3.3-2.6z"/></svg><span data-i18n="Edit">Edit</span></a>
+                        <form method="post" action="/Addresses/Remove">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@address.AddressId" />
+                            <button type="submit" class="btn btn-vx-quiet btn-sm"><span data-i18n="Remove">Remove</span></button>
+                        </form>
+                        @if (!address.IsDefault)
+                        {
+                            <form method="post" action="/Addresses/MakeDefault">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@address.AddressId" />
+                                <button type="submit" class="vx-link sm"><span data-i18n="Make default">Make default</span></button>
+                            </form>
+                        }
+                    </div>
+                </article>
+            }
+            <a class="vx-addr is-add" href="/Addresses/Create"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg><span data-i18n="Add a new address">Add a new address</span></a>
+        </div>
+    </div>

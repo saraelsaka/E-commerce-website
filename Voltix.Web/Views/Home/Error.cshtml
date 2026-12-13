@@ -1,0 +1,18 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Something went wrong";
+}
+
+<section class="vx-section">
+    <div class="container">
+        <div class="vx-panel text-center">
+            <h1 class="h4">Something went wrong</h1>
+            <p class="vx-muted">حدث خطأ أثناء تجهيز الصفحة. يرجى المحاولة مرة أخرى.</p>
+            @if (Model != null && Model.ShowRequestId)
+            {
+                <p class="vx-muted small">Request: <span class="vx-num">@Model.RequestId</span></p>
+            }
+            <a class="btn btn-vx" href="/">Home</a>
+        </div>
+    </div>
+</section>

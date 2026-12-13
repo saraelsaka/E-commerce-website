@@ -1,0 +1,182 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+
+    string ProductImage(Product product)
+    {
+        var image = product.Images.FirstOrDefault(i => i.IsPrimary) ?? product.Images.FirstOrDefault();
+        return image != null ? "/" + image.Url : "/assets/img/p-macbook-neo-13.jpg";
+    }
+
+    bool IsSaved(int productId)
+    {
+        return Model.WishlistIds.Contains(productId);
+    }
+}
+
+
+    <div class="container-xl vx-main">
+        <section class="vx-hero">
+            <img class="vx-hero-bg" src="/assets/img/scene-desk.jpg" alt="A desk with an ultrawide monitor, a laptop, a keyboard and a mouse">
+            <span class="vx-hero-scrim"></span>
+            <div class="vx-hero-inner">
+                <div class="vx-hero-copy">
+                    <h1 class="vx-hero-title"><span data-i18n="Make every">Make every</span><br><span data-i18n="day">day</span><br><em><span data-i18n="smarter.">smarter.</span></em></h1>
+                    <p><span data-i18n="Laptops, desktops, monitors and audio from the brands you know, with the price in pounds and the specs written plainly.">Laptops, desktops, monitors and audio from the brands you know, with the price in pounds and the specs written plainly.</span></p>
+                    <a class="btn btn-vx btn-lg" href="/Products"><span data-i18n="Shop now">Shop now</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5"/></svg></a>
+                </div>
+            </div>
+        </section>
+
+        <div class="vx-brandstrip-marquee" aria-label="Brands">
+            <div class="vx-brandtrack">
+                @foreach (var brand in Model.Brands)
+                {
+                    var logo = Model.BrandLogos.ContainsKey(brand.Name) ? Model.BrandLogos[brand.Name] : null;
+                    <a class="vx-brandchip" href="/Products?brand=@brand.Name" aria-label="All @brand.Name products">
+                        @if (logo != null)
+                        {
+                            <img class="vx-brandlogo" src="@logo" alt="@brand.Name">
+                        }
+                        else
+                        {
+                            <span>@brand.Name</span>
+                        }
+                    </a>
+                }
+                @foreach (var brand in Model.Brands)
+                {
+                    var logoCopy = Model.BrandLogos.ContainsKey(brand.Name) ? Model.BrandLogos[brand.Name] : null;
+                    <a class="vx-brandchip" href="/Products?brand=@brand.Name" aria-hidden="true" tabindex="-1">
+                        @if (logoCopy != null)
+                        {
+                            <img class="vx-brandlogo" src="@logoCopy" alt="">
+                        }
+                        else
+                        {
+                            <span>@brand.Name</span>
+                        }
+                    </a>
+                }
+            </div>
+        </div>
+
+        <section class="vx-section">
+            <div class="vx-section-head">
+                <h2><span data-i18n="Shop by category">Shop by category</span></h2>
+                <a class="vx-link" href="/Products"><span data-i18n="All products">All products</span></a>
+            </div>
+            <div class="vx-cats">
+        <a class="vx-cat" href="/Products?category=Laptops">
+            <span class="vx-cat-plate"><img src="/assets/img/cat-hp-omnibook-3.png" alt="" loading="lazy"></span>
+            <span class="vx-cat-name"><span data-i18n="Laptops">Laptops</span></span>
+        </a>
+        <a class="vx-cat" href="/Products?category=Desktops">
+            <span class="vx-cat-plate"><img src="/assets/img/cat-desktop-tower.png" alt="" loading="lazy"></span>
+            <span class="vx-cat-name"><span data-i18n="Desktops">Desktops</span></span>
+        </a>
+        <a class="vx-cat" href="/Products?category=Monitors">
+            <span class="vx-cat-plate"><img src="/assets/img/cat-monitor-ultrawide-34.png" alt="" loading="lazy"></span>
+            <span class="vx-cat-name"><span data-i18n="Monitors">Monitors</span></span>
+        </a>
+        <a class="vx-cat" href="/Products?category=Smartphones">
+            <span class="vx-cat-plate"><img src="/assets/img/cat-iphone-17-pro-max.png" alt="" loading="lazy"></span>
+            <span class="vx-cat-name"><span data-i18n="Smartphones">Smartphones</span></span>
+        </a>
+        <a class="vx-cat" href="/Products?category=Tablets">
+            <span class="vx-cat-plate"><img src="/assets/img/cat-ipad-11th-gen.png" alt="" loading="lazy"></span>
+            <span class="vx-cat-name"><span data-i18n="Tablets">Tablets</span></span>
+        </a>
+        <a class="vx-cat" href="/Products?category=Audio">
+            <span class="vx-cat-plate"><img src="/assets/img/cat-logitech-g733.png" alt="" loading="lazy"></span>
+            <span class="vx-cat-name"><span data-i18n="Audio">Audio</span></span>
+        </a>
+        <a class="vx-cat" href="/Products?category=Accessories">
+            <span class="vx-cat-plate"><img src="/assets/img/cat-keyboard-mech.png" alt="" loading="lazy"></span>
+            <span class="vx-cat-name"><span data-i18n="Accessories">Accessories</span></span>
+        </a>
+        <a class="vx-cat" href="/Products?category=Storage">
+            <span class="vx-cat-plate"><img src="/assets/img/cat-ssd-480.png" alt="" loading="lazy"></span>
+            <span class="vx-cat-name"><span data-i18n="Storage">Storage</span></span>
+        </a>
+            </div>
+        </section>
+
+        <section class="vx-poster">
+            <img src="/assets/img/scene-gaming-desk.jpg" alt="A gaming desk lit in purple, with two controllers" loading="lazy">
+            <span class="vx-poster-scrim"></span>
+            <div class="vx-poster-in">
+                <span class="vx-kicker"><span data-i18n="Week’s pick">Week’s pick</span></span>
+                <h2><span data-i18n="A desk that keeps up">A desk that keeps up</span></h2>
+                <p><span data-i18n="The Dell Inspiron 3520 with the Dell 24-inch monitor, set up and ready to work from 28,888 LE.">The Dell Inspiron 3520 with the Dell 24-inch monitor, set up and ready to work from 28,888 LE.</span></p>
+                <a class="btn btn-vx btn-sm" href="/Products"><span data-i18n="Shop the pick">Shop the pick</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5"/></svg></a>
+            </div>
+        </section>
+
+        <section class="vx-section">
+            <div class="vx-section-head">
+                <h2><span data-i18n="New arrivals">New arrivals</span></h2>
+                <a class="vx-link" href="/Products"><span data-i18n="All new">All new</span></a>
+            </div>
+
+<div class="row g-2 g-md-3 row-cols-2 row-cols-sm-3 row-cols-lg-5">
+@foreach (var product in Model.NewArrivals)
+{
+<div class="col">
+    <article class="vx-product" data-product-card data-category="@product.Category.Name" data-name="@product.Name">
+        <div class="vx-product-photo">
+            <a href="/Products/Details/@product.ProductId" aria-label="@product.Name">
+                <img src="@ProductImage(product)" alt="@product.Name" loading="lazy">
+            </a>
+            <button type="button" class="vx-wish @(IsSaved(product.ProductId) ? "is-on" : "")" data-wish="@product.ProductId" aria-pressed="@(IsSaved(product.ProductId) ? "true" : "false")" aria-label="Add @product.Name to wishlist"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.4S2.8 10.4 2.8 6.9A2.9 2.9 0 0 1 8 5a2.9 2.9 0 0 1 5.2 1.9c0 3.5-5.2 6.5-5.2 6.5z"/></svg></button>
+        </div>
+        <div class="vx-product-body">
+            <span class="vx-brand">@product.Brand.Name</span>
+            <a class="vx-product-name" href="/Products/Details/@product.ProductId">@product.Name</a>
+            <span class="vx-price"><span class="vx-num">@product.Price.ToString("N0") LE</span></span>
+            <form method="post" action="/Cart/Add">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="productId" value="@product.ProductId" />
+                <input type="hidden" name="quantity" value="1" />
+                <button type="submit" class="btn btn-vx btn-sm" data-add="@product.ProductId" data-added="Added to cart"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg><span data-i18n="Add to cart">Add to cart</span></button>
+            </form>
+        </div>
+    </article>
+</div>
+}
+</div>
+        </section>
+
+        <section class="vx-section">
+            <div class="vx-section-head">
+                <h2><span data-i18n="Best sellers">Best sellers</span></h2>
+                <a class="vx-link" href="/Products"><span data-i18n="All products">All products</span></a>
+            </div>
+
+<div class="row g-2 g-md-3 row-cols-2 row-cols-sm-3 row-cols-lg-4">
+@foreach (var product in Model.BestSellers)
+{
+<div class="col">
+    <article class="vx-product" data-product-card data-category="@product.Category.Name" data-name="@product.Name">
+        <div class="vx-product-photo">
+            <a href="/Products/Details/@product.ProductId" aria-label="@product.Name">
+                <img src="@ProductImage(product)" alt="@product.Name" loading="lazy">
+            </a>
+            <button type="button" class="vx-wish @(IsSaved(product.ProductId) ? "is-on" : "")" data-wish="@product.ProductId" aria-pressed="@(IsSaved(product.ProductId) ? "true" : "false")" aria-label="Add @product.Name to wishlist"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.4S2.8 10.4 2.8 6.9A2.9 2.9 0 0 1 8 5a2.9 2.9 0 0 1 5.2 1.9c0 3.5-5.2 6.5-5.2 6.5z"/></svg></button>
+        </div>
+        <div class="vx-product-body">
+            <span class="vx-brand">@product.Brand.Name</span>
+            <a class="vx-product-name" href="/Products/Details/@product.ProductId">@product.Name</a>
+            <span class="vx-price"><span class="vx-num">@product.Price.ToString("N0") LE</span></span>
+            <form method="post" action="/Cart/Add">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="productId" value="@product.ProductId" />
+                <input type="hidden" name="quantity" value="1" />
+                <button type="submit" class="btn btn-vx btn-sm" data-add="@product.ProductId" data-added="Added to cart"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg><span data-i18n="Add to cart">Add to cart</span></button>
+            </form>
+        </div>
+    </article>
+</div>
+}
+</div>
+        </section>

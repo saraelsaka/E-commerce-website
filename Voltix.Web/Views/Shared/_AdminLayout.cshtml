@@ -1,0 +1,115 @@
+@{
+    ViewData["Admin"] = true;
+
+    string Initials = "SE";
+
+    if (User.Identity != null && !string.IsNullOrEmpty(User.Identity.Name))
+    {
+        Initials = User.Identity.Name.Substring(0, 1).ToUpper();
+    }
+}
+<!doctype html>
+<html lang="en" dir="ltr" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] · Admin · Voltix</title>
+    <meta name="description" content="Voltix, an electronics store in Cairo: laptops, desktops, monitors, phones, tablets and audio.">
+    <script>
+        // Read the saved theme and language before the first paint, so nothing flashes.
+        (function () {
+            try {
+                var params = new URLSearchParams(window.location.search);
+                var theme = params.get('theme') || localStorage.getItem('vx-theme');
+                var lang = params.get('lang') || localStorage.getItem('vx-lang');
+                if (theme === 'dark') {
+                    document.documentElement.setAttribute('data-bs-theme', 'dark');
+                }
+                if (lang === 'ar') {
+                    document.documentElement.lang = 'ar';
+                    document.documentElement.dir = 'rtl';
+                }
+                // ?lang= / ?theme= are remembered, so the choice survives the next page
+                if (params.get('lang')) {
+                    localStorage.setItem('vx-lang', params.get('lang'));
+                }
+                if (params.get('theme')) {
+                    localStorage.setItem('vx-theme', params.get('theme'));
+                }
+            } catch (error) { /* storage blocked: keep the defaults */ }
+        })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/css/voltix.css">
+    <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="vx-admin-body">
+<div class="vx-admin">
+    <aside class="offcanvas-lg offcanvas-start vx-sidebar" tabindex="-1" id="vxSide" aria-label="Admin">
+        <div class="offcanvas-header d-lg-none">
+            <span class="vx-sidebar-brand">Voltix<span class="vx-sidebar-tag">admin</span></span>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#vxSide" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <span class="vx-sidebar-brand d-none d-lg-flex">
+                <span class="vx-logo-mark"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.5V9m3.5 3.5V5.5m3.5 7V8m3.5 4.5V3.5"/></svg></span>Voltix
+                <span class="vx-sidebar-tag">admin</span>
+            </span>
+            <nav class="vx-side-nav">
+                <a class="vx-side-link @(ViewBag.Active == "Dashboard" ? "is-active" : "")" href="/Admin"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.5V9m3.5 3.5V5.5m3.5 7V8m3.5 4.5V3.5"/></svg><span data-i18n="Dashboard">Dashboard</span></a>
+                <a class="vx-side-link @(ViewBag.Active == "Products" ? "is-active" : "")" href="/AdminProducts"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5h11v7h-11z"/><path d="M2.5 5.5L8 3l5.5 2.5M8 5.5v7"/></svg><span data-i18n="Products">Products</span></a>
+                <a class="vx-side-link @(ViewBag.Active == "Categories" ? "is-active" : "")" href="/AdminCategories"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z"/></svg><span data-i18n="Categories">Categories</span></a>
+                <a class="vx-side-link @(ViewBag.Active == "PromoCodes" ? "is-active" : "")" href="/AdminPromoCodes"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5V4h11v2.5a1.5 1.5 0 0 0 0 3V12h-11V9.5a1.5 1.5 0 0 0 0-3z"/><path d="M8 4v8"/></svg><span data-i18n="Promo codes">Promo codes</span></a>
+                <a class="vx-side-link @(ViewBag.Active == "Orders" ? "is-active" : "")" href="/AdminOrders"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 2.8H13v4.5L7.8 12.5 3.5 8.2z"/><circle cx="11" cy="5" r=".7"/></svg><span data-i18n="Orders">Orders</span></a>
+            </nav>
+            <div class="vx-menu-tools d-lg-none"><div class="vx-switches">
+    <div class="vx-switch" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="light" class="is-on" aria-pressed="true"><span data-i18n="Light">Light</span></button>
+        <button type="button" data-theme-set="dark" aria-pressed="false"><span data-i18n="Dark">Dark</span></button>
+    </div>
+    <div class="vx-switch" role="group" aria-label="Language">
+        <button type="button" data-lang-set="en" class="is-on" aria-pressed="true" lang="en">English</button>
+        <button type="button" data-lang-set="ar" aria-pressed="false" lang="ar">لغة عربية</button>
+    </div>
+</div></div>
+            <a class="vx-side-back" href="/"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M6.5 4.5L3 8l3.5 3.5"/></svg><span data-i18n="Back to store">Back to store</span></a>
+        </div>
+    </aside>
+    <div class="vx-admin-main">
+        <header class="vx-topbar">
+            <button type="button" class="vx-burger d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#vxSide" aria-label="Menu" data-i18n-aria="Menu"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
+            <h1><span data-i18n="@ViewData["Title"]">@ViewData["Title"]</span></h1>
+            <div class="vx-topbar-right">
+                <div class="vx-topbar-tools">
+                    <button type="button" class="vx-icon-link" data-theme-toggle aria-pressed="false" aria-label="Switch between light and dark" data-i18n-aria="Switch between light and dark" title="Light or dark"><span data-icon-sun><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg></span><span data-icon-moon hidden><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 9.6A5.2 5.2 0 0 1 6.4 3.2a5.2 5.2 0 1 0 6.4 6.4z"/></svg></span></button>
+                    <button type="button" class="vx-lang" data-lang-toggle lang="ar">اللغة العربية</button>
+                </div>
+                <span class="vx-link sm"><span data-i18n="Today">Today</span></span>
+                <span class="vx-avatar">@Initials</span>
+            </div>
+        </header>
+        <main class="vx-admin-content" id="main">
+            @if (TempData["Done"] != null)
+            {
+                <div class="alert alert-success">@TempData["Done"]</div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">@TempData["Error"]</div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/i18n.js"></script>
+    <script src="/assets/js/voltix.js"></script>
+    <script src="/js/site.js"></script>
+</body>
+</html>

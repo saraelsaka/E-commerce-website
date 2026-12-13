@@ -1,0 +1,111 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+    <div class="container-xl vx-main">
+        <ul class="vx-crumbs"><li><a href="/Cart"><span data-i18n="Cart">Cart</span></a></li><li><span data-i18n="Checkout">Checkout</span></li></ul>
+        <h1><span data-i18n="Checkout">Checkout</span></h1>
+        <form class="row g-3 g-lg-4 mt-1" method="post" action="/Orders/Checkout">
+            @Html.AntiForgeryToken()
+            <div class="col-12 col-lg-7">
+                <div class="vx-panel">
+                    <h3><span data-i18n="Contact">Contact</span></h3>
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" asp-for="RecipientName"><span data-i18n="Full name">Full name</span></label>
+                            <input class="form-control" asp-for="RecipientName" type="text">
+                            <span class="text-danger small" asp-validation-for="RecipientName"></span>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" asp-for="Phone"><span data-i18n="Phone">Phone</span></label>
+                            <input class="form-control" asp-for="Phone" type="tel">
+                            <span class="text-danger small" asp-validation-for="Phone"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="vx-panel">
+                    <h3><span data-i18n="Delivery address">Delivery address</span></h3>
+                    <div class="mb-3">
+                        <label class="form-label" asp-for="Street"><span data-i18n="Street and building">Street and building</span></label>
+                        <input class="form-control" asp-for="Street" type="text">
+                        <span class="text-danger small" asp-validation-for="Street"></span>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" asp-for="City"><span data-i18n="City">City</span></label>
+                            <input class="form-control" asp-for="City" type="text">
+                            <span class="text-danger small" asp-validation-for="City"></span>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" asp-for="GovernorateId"><span data-i18n="Governorate">Governorate</span></label>
+                            <select class="form-select" asp-for="GovernorateId">
+                                <option value="0">اختر المحافظة</option>
+                                @foreach (var governorate in Model.Governorates)
+                                {
+                                    <option value="@governorate.GovernorateId">@governorate.Name</option>
+                                }
+                            </select>
+                            <span class="text-danger small" asp-validation-for="GovernorateId"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="vx-panel">
+                    <h3><span data-i18n="Payment">Payment</span></h3>
+                    @{
+                        int chosenMethod = Model.PaymentMethodId;
+                        if (chosenMethod == 0 && Model.PaymentMethods.Count > 0)
+                        {
+                            chosenMethod = Model.PaymentMethods[0].PaymentMethodId;
+                        }
+                    }
+                    @foreach (var method in Model.PaymentMethods)
+                    {
+                        <label class="vx-pay-opt">
+                            <input class="form-check-input mt-1" type="radio" name="PaymentMethodId" value="@method.PaymentMethodId" checked="@(chosenMethod == method.PaymentMethodId)">
+                            <span>
+                                <strong><span data-i18n="@method.Name">@method.Name</span></strong>
+                                <em>@(Voltix.Web.Helpers.Language.IsArabic(Context.Request) ? "تدفع للمندوب عند وصول الطلب." : method.Note)</em>
+                            </span>
+                        </label>
+                    }
+                    <span class="text-danger small" asp-validation-for="PaymentMethodId"></span>
+                </div>
+            </div>
+            <div class="col-12 col-lg-5">
+                <aside class="vx-panel vx-summary">
+                    <h3><span data-i18n="Your order">Your order</span></h3>
+                    @foreach (var item in Model.Items)
+                    {
+                        var image = item.Product.Images.FirstOrDefault();
+                        var imageUrl = image != null ? "/" + image.Url : "/assets/img/p-hp-omnibook-3.jpg";
+                        <div class="vx-sum-item">
+                            <img src="@imageUrl" alt="@item.Product.Name" loading="lazy">
+                            <span><strong>@item.Product.Name</strong><em>@item.Quantity × <span class="vx-num">@item.Product.Price.ToString("N0") LE</span></em></span>
+                            <span><span class="vx-num">@((item.Product.Price * item.Quantity).ToString("N0")) LE</span></span>
+                        </div>
+                    }
+                    <div class="vx-sum-row"><span><span data-i18n="Subtotal">Subtotal</span></span><span data-subtotal><span class="vx-num">@Model.Subtotal.ToString("N0") LE</span></span></div>
+                    <div class="vx-sum-row"><span><span data-i18n="Delivery">Delivery</span></span><span><span class="vx-num">@Model.DeliveryFee.ToString("N0") LE</span></span></div>
+                    @if (Model.PromoDiscount > 0)
+                    {
+                        <div class="vx-sum-row"><span><span data-i18n="Discount">Discount</span></span><span><span class="vx-num">-@Model.PromoDiscount.ToString("N0") LE</span></span></div>
+                    }
+                    <div class="vx-sum-row is-total"><span><span data-i18n="Total">Total</span></span><span data-total><span class="vx-num">@Model.Total.ToString("N0") LE</span></span></div>
+                    <div class="vx-promo">
+                        <label class="form-label" for="promo-code"><span data-i18n="Discount code">Discount code</span></label>
+                        <div class="vx-promo-row">
+                            <input class="form-control" id="promo-code" name="PromoCode" type="text" value="@Model.PromoCode" maxlength="30" placeholder="WELCOME10" autocomplete="off">
+                            <button type="submit" class="btn btn-vx-outline" name="ApplyOnly" value="true"><span data-i18n="Apply code">Apply code</span></button>
+                        </div>
+                        @if (!string.IsNullOrEmpty(Model.PromoMessage))
+                        {
+                            <span class="vx-promo-msg" data-i18n="@Model.PromoMessage">@Model.PromoMessage</span>
+                        }
+                    </div>
+                    <button type="submit" class="btn btn-vx w-100 mt-3"><span data-i18n="Place order">Place order</span></button>
+                    <p class="form-text mt-2 mb-0"><span data-i18n="By placing the order you accept the 14-day return policy.">By placing the order you accept the 14-day return policy.</span></p>
+                </aside>
+            </div>
+        </form>
+    </div>

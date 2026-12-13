@@ -1,0 +1,33 @@
+@model Order
+@{
+    ViewData["Title"] = "Thank you for your order";
+}
+
+    <div class="container-xl vx-main" style="max-width:640px">
+        <div class="vx-done">
+            <span class="vx-done-mark"><svg width="24" height="24" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.8"/></svg></span>
+            <h1><span data-i18n="Thank you for your order">Thank you for your order</span></h1>
+            <p><span data-i18n="Order">Order</span> <strong>@Model.OrderNumber</strong> <span data-i18n="is confirmed. We will call you on the number you gave us before the courier arrives.">is confirmed. We will call you on the number you gave us before the courier arrives.</span></p>
+        </div>
+        <div class="vx-panel">
+            <div class="vx-sum-row"><span><span data-i18n="Order">Order</span></span><span><strong>@Model.OrderNumber</strong></span></div>
+            @foreach (var item in Model.Items)
+            {
+                var image = item.Product != null ? item.Product.Images.FirstOrDefault() : null;
+                var imageUrl = image != null ? "/" + image.Url : "/assets/img/p-hp-omnibook-3.jpg";
+                <div class="vx-sum-item">
+                    <img src="@imageUrl" alt="@item.ProductName" loading="lazy">
+                    <span><strong>@item.ProductName</strong><em>@item.Quantity × <span class="vx-num">@item.UnitPrice.ToString("N0") LE</span></em></span>
+                    <span><span class="vx-num">@item.LineTotal.ToString("N0") LE</span></span>
+                </div>
+            }
+            <div class="vx-sum-row"><span><span data-i18n="Delivery">Delivery</span></span><span><span class="vx-num">@Model.DeliveryFee.ToString("N0") LE</span></span></div>
+            <div class="vx-sum-row is-total"><span><span data-i18n="Total">Total</span></span><span><span class="vx-num">@Model.Total.ToString("N0") LE</span></span></div>
+            <div class="vx-sum-row"><span><span data-i18n="Payment">Payment</span></span><span><span data-i18n="@Model.PaymentMethod.Name">@Model.PaymentMethod.Name</span></span></div>
+            <div class="vx-sum-row"><span><span data-i18n="Delivering to">Delivering to</span></span><span>@Model.Street, @Model.City</span></div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <a class="btn btn-vx" href="/Orders/Details/@Model.OrderId"><span data-i18n="Track order">Track order</span></a>
+            <a class="btn btn-vx-outline" href="/Products"><span data-i18n="Continue shopping">Continue shopping</span></a>
+        </div>
+    </div>

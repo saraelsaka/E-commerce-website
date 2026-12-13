@@ -1,0 +1,55 @@
+@model List<Order>
+@{
+    ViewData["Title"] = "My orders";
+}
+
+    <div class="container-xl vx-main">
+        <div class="vx-list-head">
+            <div>
+                <h1><span data-i18n="My orders">My orders</span></h1>
+                <span class="vx-muted">@Model.Count <span data-i18n="orders">orders</span></span>
+            </div>
+        </div>
+        @if (Model.Count == 0)
+        {
+            <div class="vx-panel text-center">
+                <p class="vx-muted mb-2">لا توجد طلبات بعد.</p>
+                <a class="btn btn-vx" href="/Products">Start shopping</a>
+            </div>
+        }
+        else
+        {
+            <div class="vx-panel is-flush vx-scroll">
+                <table class="vx-table vx-table-stack">
+                    <thead>
+                        <tr>
+                            <th scope="col"><span data-i18n="Order">Order</span></th>
+                            <th scope="col"><span data-i18n="Date">Date</span></th>
+                            <th scope="col"><span data-i18n="Items">Items</span></th>
+                            <th scope="col"><span data-i18n="Status">Status</span></th>
+                            <th scope="col"><span data-i18n="Total">Total</span></th>
+                            <th scope="col"><span class="visually-hidden"><span data-i18n="View">View</span></span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var order in Model)
+                    {
+                        var badge = "badge ";
+                        if (order.Status.Name == "Pending") { badge = "badge badge-vx-amber"; }
+                        if (order.Status.Name == "Processing") { badge = "badge badge-vx-amber"; }
+                        if (order.Status.Name == "Shipped") { badge = "badge badge-vx-blue"; }
+                        if (order.Status.Name == "Cancelled") { badge = "badge badge-vx-red"; }
+                        <tr>
+                            <td data-label="Order"><strong>@order.OrderNumber</strong></td>
+                            <td data-label="Date"><span class="vx-num">@order.PlacedAt.ToString("d MMM yyyy")</span></td>
+                            <td data-label="Items">@order.Items.Count</td>
+                            <td data-label="Status"><span class="@badge"><span data-i18n="@order.Status.Name">@order.Status.Name</span></span></td>
+                            <td data-label="Total"><strong><span class="vx-num">@order.Total.ToString("N0") LE</span></strong></td>
+                            <td class="vx-td-end"><a class="vx-link sm" href="/Orders/Details/@order.OrderId"><span data-i18n="View">View</span></a></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>

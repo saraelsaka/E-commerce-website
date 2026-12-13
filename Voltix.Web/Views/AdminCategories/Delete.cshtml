@@ -1,0 +1,18 @@
+@model Category
+@{
+    ViewData["Title"] = "Delete category";
+    Layout = "_AdminLayout";
+    ViewBag.Active = "Categories";
+}
+
+            <div class="vx-panel">
+                <h2 class="h5">Delete "@Model.Name"?</h2>
+                <p class="vx-muted">إذا كان القسم يحتوي على منتجات فلن يُحذف. انقل المنتجات أولًا.</p>
+                <form method="post" action="/AdminCategories/Delete/@Model.CategoryId">
+                    @Html.AntiForgeryToken()
+                    <div class="vx-form-actions">
+                        <button type="submit" class="btn btn-vx">Delete category</button>
+                        <a class="btn btn-vx-quiet" href="/AdminCategories">Cancel</a>
+                    </div>
+                </form>
+            </div>

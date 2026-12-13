@@ -1,0 +1,65 @@
+@model ProductListViewModel
+@{
+    ViewData["Title"] = "Special offers";
+}
+
+    <div class="container-xl vx-main">
+        <ul class="vx-crumbs"><li><a href="/"><span data-i18n="Home">Home</span></a></li><li><span data-i18n="Special offers">Special offers</span></li></ul>
+        <div class="vx-list-head">
+            <div>
+                <h1><span data-i18n="Special offers">Special offers</span></h1>
+                <span class="vx-muted">@Model.Products.Count <span data-i18n="products on offer">products on offer</span></span>
+            </div>
+            <a class="vx-link" href="/Products"><span data-i18n="All products">All products</span></a>
+        </div>
+        <div class="vx-shop">
+        <partial name="_ProductFilters" model="Model" />
+        <div>
+        @if (Model.Products.Count == 0)
+        {
+            <div class="vx-empty mt-4">
+                <strong><span data-i18n="No offers right now">No offers right now</span></strong>
+                <span><span data-i18n="Check back soon, or browse the whole store.">Check back soon, or browse the whole store.</span></span>
+                <a class="btn btn-vx btn-sm" href="/Products"><span data-i18n="Browse products">Browse products</span></a>
+            </div>
+        }
+        else
+        {
+            <div class="row g-2 g-md-3 row-cols-2 row-cols-md-3 row-cols-xl-4">
+                @foreach (var product in Model.Products)
+                {
+                    var image = product.Images.FirstOrDefault(i => i.IsPrimary) ?? product.Images.FirstOrDefault();
+                    var imageUrl = image != null ? "/" + image.Url : "/assets/img/p-macbook-neo-13.jpg";
+                    var saving = (product.WasPrice ?? 0) - product.Price;
+                    <div class="col">
+                        <article class="vx-product" data-product-card data-category="@product.Category.Name" data-name="@product.Name">
+                            <div class="vx-product-photo">
+                                <a href="/Products/Details/@product.ProductId" aria-label="@product.Name">
+                                    <img src="@imageUrl" alt="@product.Name on a plain background" loading="lazy">
+                                </a>
+                            </div>
+                            <div class="vx-product-body">
+                                <span class="vx-brand">@product.Brand.Name · <span data-i18n="@product.Category.Name">@product.Category.Name</span></span>
+                                <a class="vx-product-name" href="/Products/Details/@product.ProductId">@product.Name</a>
+                                <span class="vx-price"><span class="vx-num">@product.Price.ToString("N0") LE</span> <s><span class="vx-num">@product.WasPrice.Value.ToString("N0") LE</span></s></span>
+                                <span class="vx-monthly"><span data-i18n="You save">You save</span> <span class="vx-num">@saving.ToString("N0") LE</span></span>
+                                <form method="post" action="/Cart/Add">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="productId" value="@product.ProductId" />
+<div class="vx-step" data-step-box>
+                                    <button type="button" class="vx-step-btn" data-step="-1" aria-label="One fewer">&minus;</button>
+                                    <input class="vx-step-input" type="number" name="quantity" value="1" min="1" max="@(product.StockQty > 0 ? product.StockQty : 1)" aria-label="Quantity">
+                                    <button type="button" class="vx-step-btn" data-step="1" aria-label="One more">+</button>
+                                </div>
+                                
+                                    <button type="submit" class="btn btn-vx btn-sm" data-add="@product.ProductId" data-added="Added to cart" disabled="@(product.StockQty <= 0)"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg><span data-i18n="Add to cart">Add to cart</span></button>
+                                </form>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        }
+        </div>
+        </div>
+    </div>

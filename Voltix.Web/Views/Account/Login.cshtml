@@ -1,0 +1,46 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Sign in";
+    string? returnUrl = ViewBag.ReturnUrl;
+}
+
+    <div class="container-xl vx-main" style="max-width:960px">
+        <div class="vx-auth">
+            <div class="vx-auth-form">
+                <h1><span data-i18n="Welcome back">Welcome back</span></h1>
+                <span class="vx-muted"><span data-i18n="Sign in to see your orders, your wishlist and your saved addresses.">Sign in to see your orders, your wishlist and your saved addresses.</span></span>
+                <form method="post" action="/Account/Login">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <div class="text-danger small mb-2" asp-validation-summary="ModelOnly"></div>
+                    <div class="mb-3">
+                        <label class="form-label" asp-for="Email"><span data-i18n="Email">Email</span></label>
+                        <input class="form-control" asp-for="Email" type="email">
+                        <span class="text-danger small" asp-validation-for="Email"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" asp-for="Password"><span data-i18n="Password">Password</span></label>
+                        <input class="form-control" asp-for="Password" type="password">
+                        <span class="text-danger small" asp-validation-for="Password"></span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" asp-for="RememberMe" type="checkbox">
+                            <label class="form-check-label" asp-for="RememberMe"><span data-i18n="Remember me">Remember me</span></label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-vx w-100 mt-2"><span data-i18n="Sign in">Sign in</span></button>
+                </form>
+                <div class="vx-auth-foot"><span data-i18n="New to Voltix?">New to Voltix?</span> <a class="vx-link" href="/Account/Register"><span data-i18n="Create an account">Create an account</span></a></div>
+            </div>
+            <div class="vx-auth-photo">
+                <img src="/assets/img/scene-audio.jpg" alt="A headset, a keyboard and a mouse on a desk" loading="lazy">
+                <span class="vx-auth-scrim"></span>
+                <div class="vx-auth-quote">
+                    <span class="vx-kicker">Voltix</span>
+                    <strong><span data-i18n="Technology. Delivered.">Technology. Delivered.</span></strong>
+                    <span><span data-i18n="Order today, and we will call before the courier reaches your door.">Order today, and we will call before the courier reaches your door.</span></span>
+                </div>
+            </div>
+        </div>
+    </div>

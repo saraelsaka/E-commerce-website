@@ -1,0 +1,101 @@
+VOLTIX - BRAND LOGOS FOR THE BRAND STRIP
+========================================
+Prepared 12 December 2026. 15 logos: the 14 brands in the catalogue plus our own Voltix mark.
+
+WHAT IS IN THIS FOLDER
+  svg/                    the logo files exactly as published (vector, sharp at any size)
+  png/                    the same logos trimmed to their edges and scaled to 80 px tall, transparent background
+  alternates/             other versions of the same logos, in case you prefer one
+  brand-strip-demo.html   open this in the browser to see the strip working, with a light/dark switch
+  contact-sheet.png       one picture of everything, so you can look without opening files
+  README.txt              this file
+
+HOW TO USE THEM
+  1. Copy the png folder into your site next to your other images, for example assets/logos/
+  2. Replace the text brand names in the strip with images:
+
+     <div class="vx-brandstrip">
+       <img src="assets/logos/apple.png" alt="Apple">
+       <img src="assets/logos/hp.png" alt="HP">
+       ...one line per brand...
+     </div>
+
+  3. The CSS used in the demo:
+
+     .vx-brandstrip { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: center; }
+     .vx-brandstrip img { height: 26px; width: auto; }
+
+  Keep the alt text: it is what a screen reader reads, and it is what shows if an image is missing.
+  The png files are all the same height (80 px), so setting one height in CSS keeps the row even.
+
+DARK MODE
+  Do not turn these white with a CSS filter such as filter: brightness(0) invert(1).
+  Logos that have a white detail inside a coloured shape (Xiaomi, LG, Voltix) collapse into a solid blob.
+  Put each logo on a light chip instead, so the brand colours stay:
+
+     [data-theme="dark"] .vx-brandstrip img { background: #fff; border-radius: 6px; padding: 4px 6px; }
+
+  That is what the dark half of brand-strip-demo.html does.
+
+LICENCES - PLEASE READ
+  Every brand file comes from Wikimedia Commons, where it is marked "Public domain"
+  (usually PD-textlogo: the drawing is too simple to be protected by copyright).
+  That is why they are safe to put in a course project.
+
+  Public domain covers the copyright in the drawing. It does not give a trademark licence.
+  Apple, Samsung, Sony and the rest are registered trademarks of their owners. A shop may show
+  a brand's logo to say what it sells, but the page should not suggest the brand sponsors or
+  endorses Voltix. Do not put these logos on your own products or in the site's own branding.
+
+  What was changed: nothing except trimming empty space, scaling, and (Anker only) cutting off the
+  old "POWER YOUR MOBILE LIFE" tagline that sits under the wordmark. No logo was redrawn.
+
+WHERE EACH ONE CAME FROM
+  Every brand file below is a Wikimedia Commons file marked "Public domain". The link is the page
+  where you can check the licence yourself and read who uploaded it.
+
+  Brand    File         Licence          Source page
+  -------  -----------  ---------------  --------------------------------------------------------
+  Apple    apple.svg    Public domain   https://commons.wikimedia.org/wiki/File:Apple_logo_black.svg
+  HP       hp.svg       Public domain   https://commons.wikimedia.org/wiki/File:HP_logo_2012.svg
+  Lenovo   lenovo.svg   Public domain   https://commons.wikimedia.org/wiki/File:Lenovo_logo_2015.svg
+  Dell     dell.svg     Public domain   https://commons.wikimedia.org/wiki/File:Dell_Logo.svg
+  Samsung  samsung.svg  Public domain   https://commons.wikimedia.org/wiki/File:Samsung_wordmark.svg
+  LG       lg.svg       Public domain   https://commons.wikimedia.org/wiki/File:LG_logo_(2014).svg
+  Sony     sony.svg     Public domain   https://commons.wikimedia.org/wiki/File:Sony_logo.svg
+  Logitech logitech.svg Public domain   https://commons.wikimedia.org/wiki/File:Logitech_Logo_2012.svg
+  Xiaomi   xiaomi.svg   Public domain   https://commons.wikimedia.org/wiki/File:Xiaomi_logo_horizontal_(2021-).svg
+  Anker    anker.svg    Public domain   https://commons.wikimedia.org/wiki/File:Anker_Logo.svg
+  Corsair  corsair.svg  Public domain   https://commons.wikimedia.org/wiki/File:Corsair_2020_logo.svg
+  EIZO     eizo.svg     Public domain   https://commons.wikimedia.org/wiki/File:EIZO_Logo.svg
+  Honor    honor.svg    Public domain   https://commons.wikimedia.org/wiki/File:Honor_Logo_(2020).svg
+  realme   realme.svg   Public domain   https://commons.wikimedia.org/wiki/File:Realme_2024_logo.svg
+  Voltix   voltix.svg   our own mark (same drawing as the site favicon)
+
+  All of them were only trimmed of empty space and scaled down to 80 px tall. One exception:
+  Anker - the Commons file has the old "POWER YOUR MOBILE LIFE" tagline under the wordmark, so the
+  png is cropped to the ANKER letters. Nothing was redrawn or retouched.
+
+ALTERNATES (same brands, other versions - swap the file name if you prefer one)
+  anker-innovations-logo.svg
+  corsair.svg
+  dell-logo-2016-black.svg
+  dell-logo-2016.svg
+  hp-logo-2008.svg
+  hp-logo-2025.svg
+  lenovo-logo.svg
+  lg-electronics-logo-modern.svg
+  logo-honor.svg
+  realme-logo.svg
+  samsung-electronics-logo-english.svg
+  samsung-logo-wordmark.svg
+  xiaomi-logo-2021.svg
+  xiaomi-logo.svg
+  xiaomi-new-font-wordmark-white-version.svg
+
+NOTES
+  - Dell and HP are shipped as their round badge marks. Those are the official marks; no plain
+    "DELL" or "hp" wordmark file was available on Commons.
+  - Realme is the plain black wordmark (the yellow-box version is in alternates/).
+  - Logitech is the 2012 lockup with the round icon.
+  - The Voltix file is the same mark as the site favicon, so the tab and the strip match.

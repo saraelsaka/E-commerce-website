@@ -1,0 +1,67 @@
+@model WishlistViewModel
+@{
+    ViewData["Title"] = "Wishlist";
+}
+
+    <div class="container-xl vx-main">
+        <ul class="vx-crumbs"><li><a href="/"><span data-i18n="Home">Home</span></a></li><li><span data-i18n="Wishlist">Wishlist</span></li></ul>
+        <div class="vx-list-head">
+            <div>
+                <h1><span data-i18n="Wishlist">Wishlist</span></h1>
+                <span class="vx-muted">@Model.Items.Count <span data-i18n="saved products">saved products</span></span>
+            </div>
+            <a class="vx-link" href="/Products"><span data-i18n="Continue shopping">Continue shopping</span></a>
+        </div>
+        @if (Model.Items.Count == 0)
+        {
+            <div class="vx-empty mt-4">
+                <svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.4S2.8 10.4 2.8 6.9A2.9 2.9 0 0 1 8 5a2.9 2.9 0 0 1 5.2 1.9c0 3.5-5.2 6.5-5.2 6.5z"/></svg>
+                <strong><span data-i18n="Your wishlist is empty">Your wishlist is empty</span></strong>
+                <span><span data-i18n="Tap the heart on a product to keep it here.">Tap the heart on a product to keep it here.</span></span>
+                <a class="btn btn-vx btn-sm" href="/Products"><span data-i18n="Browse products">Browse products</span></a>
+            </div>
+        }
+        else
+        {
+            <div class="row g-2 g-md-3 row-cols-2 row-cols-md-3 row-cols-xl-4">
+                @foreach (var item in Model.Items)
+                {
+                    var product = item.Product;
+                    var image = product.Images.FirstOrDefault(i => i.IsPrimary) ?? product.Images.FirstOrDefault();
+                    var imageUrl = image != null ? "/" + image.Url : "/assets/img/p-macbook-neo-13.jpg";
+                    <div class="col" data-wish-card>
+                        <article class="vx-product">
+                            <div class="vx-product-photo">
+                                <a href="/Products/Details/@product.ProductId" aria-label="@product.Name">
+                                    <img src="@imageUrl" alt="@product.Name on a plain background" loading="lazy">
+                                </a>
+                                <form method="post" action="/Wishlist/Remove">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="productId" value="@product.ProductId" />
+                                    <button type="submit" class="vx-wish is-on" aria-pressed="true" aria-label="Remove @product.Name from the wishlist"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.4S2.8 10.4 2.8 6.9A2.9 2.9 0 0 1 8 5a2.9 2.9 0 0 1 5.2 1.9c0 3.5-5.2 6.5-5.2 6.5z"/></svg></button>
+                                </form>
+                            </div>
+                            <div class="vx-product-body">
+                                <span class="vx-brand">@product.Brand.Name · <span data-i18n="@product.Category.Name">@product.Category.Name</span></span>
+                                <a class="vx-product-name" href="/Products/Details/@product.ProductId">@product.Name</a>
+                                <span class="vx-price"><span class="vx-num">@product.Price.ToString("N0") LE</span></span>
+                                <div class="d-flex gap-2 mt-2">
+                                    <form method="post" action="/Cart/Add" class="flex-fill">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="productId" value="@product.ProductId" />
+                                        <input type="hidden" name="quantity" value="1" />
+                                        <button type="submit" class="btn btn-vx btn-sm w-100"><span data-i18n="Move to cart">Move to cart</span></button>
+                                    </form>
+                                    <form method="post" action="/Wishlist/Remove">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="productId" value="@product.ProductId" />
+                                        <button type="submit" class="btn btn-vx-quiet btn-sm"><span data-i18n="Remove">Remove</span></button>
+                                    </form>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        }
+    </div>

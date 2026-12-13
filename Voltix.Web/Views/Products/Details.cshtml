@@ -1,0 +1,203 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+    var mainImage = Model.Images.FirstOrDefault(i => i.IsPrimary) ?? Model.Images.FirstOrDefault();
+    var MainImage = mainImage != null ? "/" + mainImage.Url : "/assets/img/p-macbook-neo-13.jpg";
+}
+
+
+    <div class="container-xl vx-main">
+        <ul class="vx-crumbs"><li><a href="/"><span data-i18n="Home">Home</span></a></li><li><a href="/Products?category=@Model.Category.Name"><span data-i18n="@Model.Category.Name">@Model.Category.Name</span></a></li><li>@Model.Name</li></ul>
+        <div class="vx-pdp">
+            <div class="vx-gallery">
+                <div class="vx-gallery-main">
+                    <img src="@MainImage" alt="@Model.Name" data-gallery-main>
+                </div>
+                <div class="vx-thumbs">
+                    @{ var firstThumb = true; }
+                    @foreach (var image in Model.Images.OrderBy(i => i.SortOrder))
+                    {
+                        <button type="button" class="vx-thumb @(firstThumb ? "is-on" : "")" data-gallery-thumb aria-label="@Model.Name">
+                            <img src="/@image.Url" data-full="/@image.Url" alt="@Model.Name">
+                        </button>
+                        firstThumb = false;
+                    }
+                </div>
+            </div>
+
+            <div class="vx-buy">
+                <span class="vx-brand">@Model.Brand.Name · <span data-i18n="@Model.Category.Name">@Model.Category.Name</span></span>
+                <h1>@Model.Name</h1>
+                <span class="vx-stars"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.6l1.7 3.5 3.8.5-2.8 2.6.7 3.8L8 11.2l-3.4 1.8.7-3.8L2.5 6.6l3.8-.5z"/></svg>@Model.RatingAvg.ToString("0.0") <span class="vx-muted">(@Model.ReviewCount)</span></span>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="vx-price is-lg"><span class="vx-num">@Model.Price.ToString("N0") LE</span></span>
+                    @if (Model.WasPrice != null)
+                    {
+                        <span class="vx-muted"><s><span class="vx-num">@Model.WasPrice.Value.ToString("N0") LE</span></s></span>
+                    }
+                </div>
+                <p class="vx-desc">@Model.Description</p>
+                @if (Model.StockQty > 0)
+                {
+                    <span class="vx-stock"><span class="vx-dot"></span><span data-i18n="In stock ·">In stock ·</span> @Model.StockQty <span data-i18n="available">available</span></span>
+                }
+                else
+                {
+                    <span class="vx-stock is-out"><span class="vx-dot"></span><span data-i18n="Out of stock">Out of stock</span></span>
+                }
+                <form method="post" action="/Cart/Add" class="vx-buy-actions">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="productId" value="@Model.ProductId" />
+                    <input class="form-control" style="max-width:90px" type="number" name="quantity" value="1" min="1" max="@(Model.StockQty > 0 ? Model.StockQty : 1)" aria-label="Quantity" />
+                    <button type="submit" class="btn btn-vx" data-add="@Model.ProductId" data-added="Added to cart" disabled="@(Model.StockQty <= 0)"><span data-i18n="Add to cart">Add to cart</span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h1.6l1.7 7.4h7.2l1.4-5.2H5"/><circle cx="6.6" cy="13" r="1"/><circle cx="11.6" cy="13" r="1"/></svg></button>
+                </form>
+                <button type="button" class="btn btn-vx-outline vx-btn-icon @(ViewBag.Wishlisted == true ? "is-on" : "")" data-wish="@Model.ProductId" aria-pressed="@(ViewBag.Wishlisted == true ? "true" : "false")" aria-label="Save to wishlist"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.4S2.8 10.4 2.8 6.9A2.9 2.9 0 0 1 8 5a2.9 2.9 0 0 1 5.2 1.9c0 3.5-5.2 6.5-5.2 6.5z"/></svg></button>
+                <ul class="vx-pay-facts">
+                    <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7v6H2zM9 8h2.6L13.5 10v1H9"/><circle cx="4.5" cy="12" r="1.1"/><circle cx="11" cy="12" r="1.1"/></svg><span data-i18n="Delivered in 2 to 5 days">Delivered in 2 to 5 days</span></li>
+                    <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h7v6h-7z"/><path d="M6 7V5.2a2 2 0 0 1 4 0V7"/></svg><span data-i18n="Cash on delivery">Cash on delivery</span></li>
+                    <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.6l4.5 1.7v3.4c0 2.6-1.8 4.4-4.5 5.4-2.7-1-4.5-2.8-4.5-5.4V4.3z"/></svg><span data-i18n="14 days to return">14 days to return</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <section class="vx-section">
+            <div class="vx-section-head"><h2><span data-i18n="Specifications">Specifications</span></h2></div>
+            <div class="vx-panel is-flush vx-scroll">
+                <table class="vx-table vx-table-specs">
+                    <tbody>
+                        @foreach (var spec in Model.Specifications.OrderBy(s => s.SortOrder))
+                        {
+                            <tr><th><span data-i18n="@spec.Label">@spec.Label</span></th><td>@spec.Value</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        @{
+            var reviews = ViewBag.Reviews as List<Voltix.Data.Entities.ProductReview> ?? new List<Voltix.Data.Entities.ProductReview>();
+            int myRating = ViewBag.MyRating == null ? 0 : (int)ViewBag.MyRating;
+            string myComment = ViewBag.MyComment as string ?? "";
+        }
+        <section class="vx-section" id="reviews">
+            <div class="vx-section-head">
+                <h2><span data-i18n="Reviews">Reviews</span></h2>
+                <span class="vx-muted"><span class="vx-num">@Model.RatingAvg.ToString("0.0")</span> <span data-i18n="out of 5">out of 5</span> · @Model.ReviewCount <span data-i18n="reviews">reviews</span></span>
+            </div>
+            @if (TempData["ReviewDone"] != null)
+            {
+                <div class="vx-note is-ok"><span data-i18n="Thanks, your review is saved.">Thanks, your review is saved.</span></div>
+            }
+            @if (TempData["ReviewError"] != null)
+            {
+                <div class="vx-note is-warn"><span data-i18n="Choose a rating from one to five stars.">Choose a rating from one to five stars.</span></div>
+            }
+            <div class="row g-3">
+                <div class="col-12 col-lg-7">
+                    @if (reviews.Count == 0)
+                    {
+                        <div class="vx-panel"><p class="vx-muted mb-0"><span data-i18n="No reviews yet. Be the first to rate this product.">No reviews yet. Be the first to rate this product.</span></p></div>
+                    }
+                    else
+                    {
+                        foreach (var review in reviews)
+                        {
+                            <article class="vx-review">
+                                <div class="vx-review-head">
+                                    <strong>@review.User.FirstName @review.User.LastName</strong>
+                                    <span class="vx-stars sm"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 2.6l1.7 3.5 3.8.5-2.8 2.6.7 3.8L8 11.2l-3.4 1.8.7-3.8L2.5 6.6l3.8-.5z"/></svg>@review.Rating<span class="vx-muted">/5</span></span>
+                                    <span class="vx-muted small">@review.CreatedAt.ToString("d MMM yyyy")</span>
+                                </div>
+                                @if (!string.IsNullOrWhiteSpace(review.Comment))
+                                {
+                                    <p class="mb-0">@review.Comment</p>
+                                }
+                            </article>
+                        }
+                    }
+                </div>
+                <div class="col-12 col-lg-5">
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <form class="vx-panel" method="post" action="/Products/AddReview">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="productId" value="@Model.ProductId" />
+                            <h3><span data-i18n="Rate this product">Rate this product</span></h3>
+                            <div class="vx-rating" role="radiogroup" aria-label="Rating" data-star-row>
+                                @for (int star = 1; star <= 5; star++)
+                                {
+                                    <label title="@star"><input type="radio" name="rating" value="@star" checked="@(myRating == star)" required><span aria-hidden="true">&#9733;</span></label>
+                                }
+                            </div>
+                            <textarea class="form-control mt-3" name="comment" rows="3" maxlength="600" placeholder="What did you think of it?" data-i18n-ph="What did you think of it?">@myComment</textarea>
+                            <button type="submit" class="btn btn-vx w-100 mt-3"><span data-i18n="Save review">Save review</span></button>
+                        </form>
+                    }
+                    else
+                    {
+                        <div class="vx-panel">
+                            <h3><span data-i18n="Write a review">Write a review</span></h3>
+                            <p class="vx-muted"><span data-i18n="Sign in to rate this product.">Sign in to rate this product.</span></p>
+                            <a class="btn btn-vx-outline w-100" href="/Account/Login?returnUrl=/Products/Details/@Model.ProductId"><span data-i18n="Sign in">Sign in</span></a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </section>
+
+        <section class="vx-section">
+            <div class="vx-section-head">
+                <h2><span data-i18n="You may also like">You may also like</span></h2>
+                <a class="vx-link" href="/Products?category=Laptops"><span data-i18n="All laptops">All laptops</span></a>
+            </div>
+<div class="row g-2 g-md-3 row-cols-2 row-cols-md-3">
+<div class="col">
+    <article class="vx-product" data-product-card data-category="Laptops" data-name="Apple MacBook Neo 13">
+        <div class="vx-product-photo">
+            <a href="/Products/Details/1" aria-label="Apple MacBook Neo 13">
+                <img src="/assets/img/p-macbook-neo-13.jpg" alt="Apple MacBook Neo 13 on a plain background" loading="lazy">
+            </a>
+            <button type="button" class="vx-wish is-on" data-wish="1" aria-pressed="true" aria-label="Add Apple MacBook Neo 13 to wishlist"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.4S2.8 10.4 2.8 6.9A2.9 2.9 0 0 1 8 5a2.9 2.9 0 0 1 5.2 1.9c0 3.5-5.2 6.5-5.2 6.5z"/></svg></button>
+        </div>
+        <div class="vx-product-body">
+            <span class="vx-brand">Apple</span>
+            <a class="vx-product-name" href="/Products/Details/1">Apple MacBook Neo 13</a>
+            <span class="vx-price"><span class="vx-num">62,099 LE</span></span>
+            <button type="button" class="btn btn-vx btn-sm" data-add="1" data-added="Added to cart"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg><span data-i18n="Add to cart">Add to cart</span></button>
+        </div>
+    </article>
+</div>
+<div class="col">
+    <article class="vx-product" data-product-card data-category="Laptops" data-name="Lenovo LOQ Essential 15">
+        <div class="vx-product-photo">
+            <a href="/Products/Details/3" aria-label="Lenovo LOQ Essential 15">
+                <img src="/assets/img/p-lenovo-loq-15.jpg" alt="Lenovo LOQ Essential 15 on a plain background" loading="lazy">
+            </a>
+            <button type="button" class="vx-wish" data-wish="3" aria-pressed="false" aria-label="Add Lenovo LOQ Essential 15 to wishlist"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.4S2.8 10.4 2.8 6.9A2.9 2.9 0 0 1 8 5a2.9 2.9 0 0 1 5.2 1.9c0 3.5-5.2 6.5-5.2 6.5z"/></svg></button>
+        </div>
+        <div class="vx-product-body">
+            <span class="vx-brand">Lenovo</span>
+            <a class="vx-product-name" href="/Products/Details/3">Lenovo LOQ Essential 15</a>
+            <span class="vx-price"><span class="vx-num">60,440 LE</span> <s><span class="vx-num">71,320 LE</span></s></span>
+            <button type="button" class="btn btn-vx btn-sm" data-add="3" data-added="Added to cart"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg><span data-i18n="Add to cart">Add to cart</span></button>
+        </div>
+    </article>
+</div>
+<div class="col">
+    <article class="vx-product" data-product-card data-category="Laptops" data-name="Dell Inspiron 3520">
+        <div class="vx-product-photo">
+            <a href="/Products/Details/4" aria-label="Dell Inspiron 3520">
+                <img src="/assets/img/p-dell-inspiron-3520.jpg" alt="Dell Inspiron 3520 on a plain background" loading="lazy">
+            </a>
+            <button type="button" class="vx-wish" data-wish="4" aria-pressed="false" aria-label="Add Dell Inspiron 3520 to wishlist"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.4S2.8 10.4 2.8 6.9A2.9 2.9 0 0 1 8 5a2.9 2.9 0 0 1 5.2 1.9c0 3.5-5.2 6.5-5.2 6.5z"/></svg></button>
+        </div>
+        <div class="vx-product-body">
+            <span class="vx-brand">Dell</span>
+            <a class="vx-product-name" href="/Products/Details/4">Dell Inspiron 3520</a>
+            <span class="vx-price"><span class="vx-num">28,888 LE</span></span>
+            <button type="button" class="btn btn-vx btn-sm" data-add="4" data-added="Added to cart"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg><span data-i18n="Add to cart">Add to cart</span></button>
+        </div>
+    </article>
+</div>
+</div>        </section>
+    </div>

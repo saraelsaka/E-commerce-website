@@ -1,0 +1,79 @@
+@model ProductListViewModel
+@{
+    string formAction = Model.FilterAction;
+
+    bool HasCategory(string name)
+    {
+        return Model.SelectedCategories.Contains(name);
+    }
+
+    bool HasBrand(string name)
+    {
+        return Model.SelectedBrands.Contains(name);
+    }
+
+    bool HasPrice(string code)
+    {
+        return Model.SelectedPrices.Contains(code);
+    }
+}
+<aside class="vx-filters" aria-label="Filters">
+    <form method="get" action="@formAction" class="vx-filter-form">
+        @if (!string.IsNullOrWhiteSpace(Model.Search))
+        {
+            <input type="hidden" name="q" value="@Model.Search" />
+        }
+        <div class="vx-filter-block">
+            <h3><span data-i18n="Category">Category</span></h3>
+            <ul class="vx-filter-check">
+                @foreach (var category in Model.Categories)
+                {
+                    <li>
+                        <label class="vx-check">
+                            <input class="form-check-input" type="checkbox" name="category" value="@category.Name" checked="@HasCategory(category.Name)">
+                            <span data-i18n="@category.Name">@category.Name</span>
+                            @if (Model.CategoryCounts.ContainsKey(category.CategoryId))
+                            {
+                                <em>@Model.CategoryCounts[category.CategoryId]</em>
+                            }
+                        </label>
+                    </li>
+                }
+            </ul>
+        </div>
+        <div class="vx-filter-block">
+            <h3><span data-i18n="Brand">Brand</span></h3>
+            <ul class="vx-filter-check">
+                @foreach (var brand in Model.Brands)
+                {
+                    <li>
+                        <label class="vx-check">
+                            <input class="form-check-input" type="checkbox" name="brand" value="@brand.Name" checked="@HasBrand(brand.Name)">
+                            <span>@brand.Name</span>
+                            @if (Model.BrandCounts.ContainsKey(brand.BrandId))
+                            {
+                                <em>@Model.BrandCounts[brand.BrandId]</em>
+                            }
+                        </label>
+                    </li>
+                }
+            </ul>
+        </div>
+        <div class="vx-filter-block">
+            <h3><span data-i18n="Price">Price</span></h3>
+            <ul class="vx-filter-check">
+                @foreach (var band in Model.PriceBands)
+                {
+                    <li>
+                        <label class="vx-check">
+                            <input class="form-check-input" type="checkbox" name="price" value="@band.Code" checked="@HasPrice(band.Code)">
+                            <span data-i18n="@band.Label">@band.Label</span>
+                        </label>
+                    </li>
+                }
+            </ul>
+        </div>
+        <button type="submit" class="btn btn-vx-outline btn-sm w-100"><span data-i18n="Apply">Apply</span></button>
+        <a class="btn btn-vx-quiet btn-sm w-100 mt-2" href="@formAction"><span data-i18n="Clear all filters">Clear all filters</span></a>
+    </form>
+</aside>

@@ -1,0 +1,18 @@
+@model Product
+@{
+    ViewData["Title"] = "Hide product";
+    Layout = "_AdminLayout";
+    ViewBag.Active = "Products";
+}
+
+            <div class="vx-panel">
+                <h2 class="h5">Hide "@Model.Name" from the store?</h2>
+                <p class="vx-muted">لن يظهر المنتج في المتجر، وتبقى الطلبات السابقة كما هي.</p>
+                <form method="post" action="/AdminProducts/Delete/@Model.ProductId">
+                    @Html.AntiForgeryToken()
+                    <div class="vx-form-actions">
+                        <button type="submit" class="btn btn-vx">Hide product</button>
+                        <a class="btn btn-vx-quiet" href="/AdminProducts">Cancel</a>
+                    </div>
+                </form>
+            </div>

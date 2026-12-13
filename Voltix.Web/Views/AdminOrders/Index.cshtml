@@ -1,0 +1,43 @@
+@model List<Order>
+@{
+    ViewData["Title"] = "Orders";
+    Layout = "_AdminLayout";
+    ViewBag.Active = "Orders";
+}
+
+            <div class="vx-chips" data-status-filter="#orders-table"><button type="button" data-status="all" class="is-on"><span data-i18n="All">All</span></button><button type="button" data-status="pending"><span data-i18n="Pending">Pending</span></button><button type="button" data-status="paid"><span data-i18n="Paid">Paid</span></button><button type="button" data-status="shipped"><span data-i18n="Shipped">Shipped</span></button><button type="button" data-status="delivered"><span data-i18n="Delivered">Delivered</span></button><button type="button" data-status="cancelled"><span data-i18n="Cancelled">Cancelled</span></button></div>
+            <div class="vx-panel is-flush">
+                <div class="vx-scroll">
+                    <table class="vx-table vx-table-stack" id="orders-table" data-sort-table>
+                        <thead>
+                            <tr>
+                                <th scope="col"><span data-i18n="Order">Order</span></th>
+                                <th scope="col"><span data-i18n="Customer">Customer</span></th>
+                                <th scope="col"><span data-i18n="Date">Date</span></th>
+                                <th scope="col"><span data-i18n="Payment">Payment</span></th>
+                                <th scope="col"><span data-i18n="Status">Status</span></th>
+                                <th scope="col" data-sort="number"><span data-i18n="Total">Total</span></th>
+                                <th scope="col"><span class="visually-hidden"><span data-i18n="Open">Open</span></span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var order in Model)
+                        {
+                            var badge = "badge ";
+                            if (order.Status.Name == "Pending") { badge = "badge badge-vx-amber"; }
+                            if (order.Status.Name == "Shipped") { badge = "badge badge-vx-blue"; }
+                            if (order.Status.Name == "Cancelled") { badge = "badge badge-vx-red"; }
+                            <tr data-status="@order.Status.Name.ToLower()">
+                                <td data-label="Order"><strong>@order.OrderNumber</strong></td>
+                                <td data-label="Customer">@order.RecipientName</td>
+                                <td data-label="Date"><span class="vx-num">@order.PlacedAt.ToString("d MMM yyyy")</span></td>
+                                <td data-label="Payment"><span data-i18n="@order.PaymentMethod.Name">@order.PaymentMethod.Name</span></td>
+                                <td data-label="Status"><span class="@badge"><span data-i18n="@order.Status.Name">@order.Status.Name</span></span></td>
+                                <td data-label="Total" data-sort-value="@order.Total"><span class="vx-num">@order.Total.ToString("N0") LE</span></td>
+                                <td class="vx-td-end"><a class="vx-link sm" href="/AdminOrders/Details/@order.OrderId"><span data-i18n="Open">Open</span></a></td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </div>

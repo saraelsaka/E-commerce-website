@@ -1,0 +1,33 @@
+@model PromoCode
+@{
+    ViewData["Title"] = "New code";
+    Layout = "_AdminLayout";
+    ViewBag.Active = "PromoCodes";
+}
+
+            <div class="row">
+                <div class="col-12 col-lg-7">
+                    <form class="vx-panel" method="post" action="/AdminPromoCodes/Create">
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <label class="form-label" for="code"><span data-i18n="Code">Code</span></label>
+                            <input class="form-control" id="code" name="Code" type="text" maxlength="30" placeholder="SUMMER20" autocomplete="off">
+                            <span class="form-text"><span data-i18n="Letters and numbers, saved in capitals.">Letters and numbers, saved in capitals.</span></span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="percent"><span data-i18n="Percent off">Percent off</span></label>
+                            <input class="form-control" id="percent" name="PercentOff" type="number" min="1" max="90" value="10">
+                            <span class="form-text"><span data-i18n="A number from 1 to 90.">A number from 1 to 90.</span></span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="expires"><span data-i18n="Expires on">Expires on</span></label>
+                            <input class="form-control" id="expires" name="ExpiresAt" type="date">
+                            <span class="form-text"><span data-i18n="Leave it empty for a code that never expires.">Leave it empty for a code that never expires.</span></span>
+                        </div>
+                        <div class="vx-form-actions">
+                            <button type="submit" class="btn btn-vx"><span data-i18n="Create code">Create code</span></button>
+                            <a class="btn btn-vx-quiet" href="/AdminPromoCodes"><span data-i18n="Cancel">Cancel</span></a>
+                        </div>
+                    </form>
+                </div>
+            </div>

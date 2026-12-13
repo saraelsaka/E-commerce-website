@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Voltix admin
+   Loaded after voltix.css, so the same tokens and components apply.
+   ========================================================================== */
+
+.vx-admin-body { background: var(--vx-page); }
+
+.vx-admin { display: grid; min-height: 100vh; }
+
+/* Sidebar ---------------------------------------------------------------- */
+.vx-sidebar {
+    --bs-offcanvas-width: 268px;
+    background: var(--vx-surface);
+    border-inline-end: 1px solid var(--vx-line);
+}
+.vx-sidebar .offcanvas-body { padding: 1rem 0.85rem; display: flex; flex-direction: column; }
+
+.vx-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.25rem 0.35rem 1.1rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--vx-ink);
+}
+.vx-sidebar-tag {
+    font-size: 0.625rem;
+    font-weight: 600;
+    color: var(--vx-muted);
+    border: 1px solid var(--vx-line);
+    border-radius: 999px;
+    padding: 0.05rem 0.4rem;
+    margin-inline-start: 0.15rem;
+}
+
+.vx-side-nav { display: grid; gap: 0.15rem; }
+.vx-side-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.65rem;
+    border-radius: var(--vx-radius-xs);
+    font-size: 0.875rem;
+    color: var(--vx-muted);
+}
+.vx-side-link:hover { background: var(--vx-surface-2); color: var(--vx-ink); }
+.vx-side-link.is-active {
+    background: var(--vx-accent-soft);
+    color: var(--vx-accent-ink);
+    font-weight: 600;
+}
+.vx-side-back {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.65rem;
+    font-size: 0.8125rem;
+    color: var(--vx-muted);
+}
+.vx-side-back:hover { color: var(--vx-ink); }
+
+/* Top bar ---------------------------------------------------------------- */
+.vx-admin-main { display: flex; flex-direction: column; min-width: 0; }
+
+.vx-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 64px;
+    padding: 0.5rem 1rem;
+    background: var(--vx-surface);
+    border-bottom: 1px solid var(--vx-line);
+}
+.vx-topbar h1 { font-size: 1.125rem; margin: 0; }
+.vx-topbar-right { display: flex; align-items: center; gap: 0.5rem; margin-inline-start: auto; }
+
+/* Theme and language: the same controls the storefront header carries ----- */
+.vx-topbar-tools { display: flex; align-items: center; gap: 0.35rem; }
+.vx-topbar-tools .vx-icon-link { width: 36px; height: 36px; }
+.vx-topbar .vx-lang { font-size: 0.75rem; padding: 0.3rem 0.6rem; min-height: 34px; }
+
+/* A stock figure and its word stay apart in Arabic ----------------------- */
+.badge .vx-num { margin-right: 0.3em; }
+[dir="rtl"] .badge .vx-num { margin-right: 0; margin-left: 0.3em; }
+
+.vx-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: var(--vx-accent-soft);
+    color: var(--vx-accent-ink);
+    display: grid;
+    place-items: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex: none;
+}
+
+.vx-burger {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--vx-line);
+    border-radius: var(--vx-radius-xs);
+    background: var(--vx-surface);
+    color: var(--vx-ink);
+}
+
+.vx-admin-content { padding: 1.15rem 1rem 2.5rem; }
+
+/* Stat cards ------------------------------------------------------------- */
+.vx-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+.vx-stat {
+    border: 1px solid var(--vx-line);
+    border-radius: var(--vx-radius);
+    background: var(--vx-surface);
+    padding: 0.9rem 1rem;
+    display: grid;
+    gap: 0.15rem;
+}
+.vx-stat span { font-size: 0.75rem; font-weight: 600; color: var(--vx-muted); }
+.vx-stat b { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; }
+.vx-stat em { font-style: normal; font-size: 0.6875rem; color: var(--vx-muted); }
+
+/* Quick actions ---------------------------------------------------------- */
+.vx-quick { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* Toolbar ---------------------------------------------------------------- */
+.vx-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+}
+.vx-toolbar .vx-search { margin: 0; max-width: 320px; flex: 1 1 200px; }
+.vx-toolbar .form-select { min-height: 40px; width: auto; font-size: 0.8125rem; }
+
+/* Status chips ----------------------------------------------------------- */
+.vx-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
+.vx-chips button {
+    border: 1px solid var(--vx-line);
+    background: var(--vx-surface);
+    color: var(--vx-muted);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 0.35rem 0.8rem;
+    min-height: 34px;
+}
+.vx-chips button.is-on { background: var(--vx-accent); border-color: var(--vx-accent); color: #fff; }
+
+/* Upload panel ----------------------------------------------------------- */
+.vx-upload {
+    display: grid;
+    gap: 0.4rem;
+    justify-items: center;
+    text-align: center;
+    border: 1px dashed var(--vx-line);
+    border-radius: var(--vx-radius);
+    padding: 1.5rem 1rem;
+    color: var(--vx-muted);
+    font-size: 0.8125rem;
+    background: var(--vx-surface-2);
+}
+.vx-upload svg { color: var(--vx-accent-ink); }
+.vx-upload strong { font-size: 0.875rem; color: var(--vx-ink); }
+.vx-upload-preview {
+    display: grid;
+    place-items: center;
+    margin-top: 0.65rem;
+    border: 1px solid var(--vx-line);
+    border-radius: var(--vx-radius);
+    background: var(--vx-tile);
+    padding: 0.75rem;
+}
+.vx-upload-preview img { width: 100%; max-height: 180px; object-fit: contain; }
+
+.vx-form-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+
+.vx-row-actions { display: inline-flex; align-items: center; gap: 0.35rem; }
+.vx-icon-btn {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--vx-radius-xs);
+    border: 0;
+    background: none;
+    color: var(--vx-muted);
+    cursor: pointer;
+}
+.vx-icon-btn:hover { background: var(--vx-red-bg); color: var(--vx-red-ink); }
+
+@media (min-width: 576px) {
+    .vx-stats-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 992px) {
+    .vx-admin { grid-template-columns: 268px minmax(0, 1fr); }
+    .vx-sidebar { position: sticky; top: 0; height: 100vh; }
+    .vx-admin-content { padding: 1.5rem 1.5rem 3rem; }
+    .vx-topbar { padding-inline: 1.5rem; }
+}
+
+@media (max-width: 575.98px) {
+    .vx-topbar { gap: 0.4rem; padding-inline: 0.75rem; }
+    .vx-topbar h1 { font-size: 1rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .vx-topbar-right { gap: 0.3rem; }
+    .vx-topbar-tools { gap: 0.1rem; }
+    .vx-topbar-tools .vx-icon-link { width: 32px; height: 32px; }
+    .vx-topbar .vx-lang { font-size: 0.6875rem; padding: 0.25rem 0.45rem; min-height: 32px; }
+    .vx-avatar { width: 30px; height: 30px; font-size: 0.6875rem; }
+}

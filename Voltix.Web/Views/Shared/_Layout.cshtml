@@ -1,0 +1,241 @@
+@inject Voltix.Services.Interfaces.IPaymentService Payment
+@inject Voltix.Services.Interfaces.IUnitOfWork UnitOfWork
+@inject Microsoft.AspNetCore.Identity.UserManager<Voltix.Data.Entities.ApplicationUser> UserManager
+@{
+    int cartCount = 0;
+    int wishCount = 0;
+    var userIdText = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+    if (userIdText != null)
+    {
+        int userId = int.Parse(userIdText);
+        cartCount = UnitOfWork.Carts.GetItemCount(userId);
+        wishCount = UnitOfWork.Wishlist.Count(userId);
+    }
+
+    var menuCategories = UnitOfWork.Categories.GetForMenu();
+
+    // the first name for the greeting in the top bar
+    string greetingName = "";
+    if (userIdText != null)
+    {
+        var signedIn = await UserManager.FindByIdAsync(userIdText);
+        if (signedIn != null)
+        {
+            greetingName = signedIn.FirstName;
+        }
+    }
+}
+<!doctype html>
+<html lang="en" dir="ltr" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] · Voltix</title>
+    <meta name="description" content="Voltix, an electronics store in Cairo: laptops, desktops, monitors, phones, tablets and audio.">
+    <script>
+        // Read the saved theme and language before the first paint, so nothing flashes.
+        (function () {
+            try {
+                var params = new URLSearchParams(window.location.search);
+                var theme = params.get('theme') || localStorage.getItem('vx-theme');
+                var lang = params.get('lang') || localStorage.getItem('vx-lang');
+                if (theme === 'dark') {
+                    document.documentElement.setAttribute('data-bs-theme', 'dark');
+                }
+                if (lang === 'ar') {
+                    document.documentElement.lang = 'ar';
+                    document.documentElement.dir = 'rtl';
+                }
+                // ?lang= / ?theme= are remembered, so the choice survives the next page
+                if (params.get('lang')) {
+                    localStorage.setItem('vx-lang', params.get('lang'));
+                }
+                if (params.get('theme')) {
+                    localStorage.setItem('vx-theme', params.get('theme'));
+                }
+            } catch (error) { /* storage blocked: keep the defaults */ }
+        })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/css/voltix.css">
+    <link rel="stylesheet" href="/assets/css/voltix-extras.css">
+</head>
+<body class="" data-cart-count="@cartCount" data-wish-count="@wishCount" data-signed-in="@(userIdText != null ? "1" : "0")">
+<header class="vx-header">
+    <div class="container-xl vx-header-top">
+        <a class="vx-logo" href="/"><span class="vx-logo-mark"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.5V9m3.5 3.5V5.5m3.5 7V8m3.5 4.5V3.5"/></svg></span>Voltix</a>
+        <form class="vx-search d-none d-lg-flex" role="search" action="/Products">
+            <span class="vx-search-icon"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="4.5"/><path d="M11 11l3.5 3.5"/></svg></span>
+            <input class="vx-search-input" type="search" name="q" placeholder="Search products" data-i18n-ph="Search products" aria-label="Search products" data-i18n-aria="Search products">
+        </form>
+        <div class="vx-header-icons">
+            <button type="button" class="vx-lang" data-lang-toggle lang="ar">اللغة العربية</button>
+            <button type="button" class="vx-icon-link d-none d-lg-inline-grid" data-theme-toggle aria-pressed="false" aria-label="Switch between light and dark" data-i18n-aria="Switch between light and dark" title="Light or dark"><span data-icon-sun><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg></span><span data-icon-moon hidden><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 9.6A5.2 5.2 0 0 1 6.4 3.2a5.2 5.2 0 1 0 6.4 6.4z"/></svg></span></button>
+            <a class="vx-icon-link" href="/Wishlist" aria-label="Wishlist" data-i18n-aria="Wishlist"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.4S2.8 10.4 2.8 6.9A2.9 2.9 0 0 1 8 5a2.9 2.9 0 0 1 5.2 1.9c0 3.5-5.2 6.5-5.2 6.5z"/></svg><span class="vx-count js-wish-count">@wishCount</span></a>
+            <a class="vx-icon-link d-none d-lg-inline-grid" href="@(userIdText != null ? "/Profile" : "/Account/Login")" aria-label="Account" data-i18n-aria="Account"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="5.6" r="2.6"/><path d="M3 13.6c.6-2.3 2.6-3.6 5-3.6s4.4 1.3 5 3.6"/></svg></a>
+            <a class="vx-icon-link" href="/Cart" aria-label="Cart" data-i18n-aria="Cart"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h1.6l1.7 7.4h7.2l1.4-5.2H5"/><circle cx="6.6" cy="13" r="1"/><circle cx="11.6" cy="13" r="1"/></svg><span class="vx-count js-cart-count">@cartCount</span></a>
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                <span class="vx-auth-actions d-none d-lg-flex">
+                    <span class="vx-greet"><span data-i18n="Hi">Hi</span> @greetingName</span>
+                    <form method="post" action="/Account/Logout" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-vx vx-auth-signup"><span data-i18n="Log out">Log out</span></button>
+                    </form>
+                </span>
+            }
+            else
+            {
+                <span class="vx-auth-actions d-none d-lg-flex">
+                    <a class="vx-auth-login" href="/Account/Login"><span data-i18n="Log in">Log in</span></a>
+                    <a class="btn btn-vx vx-auth-signup" href="/Account/Register"><span data-i18n="Sign up">Sign up</span></a>
+                </span>
+            }
+            <button type="button" class="vx-burger d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#vxMenu" aria-label="Menu" data-i18n-aria="Menu"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
+        </div>
+    </div>
+    <nav class="vx-nav-wrap d-none d-lg-block" aria-label="Categories">
+        <ul class="vx-nav container-xl">
+            <li class="vx-cat-menu"><button type="button" class="vx-cat-toggle" data-cat-toggle aria-expanded="false" aria-controls="vxCatPanel" aria-haspopup="true"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z"/></svg><span data-i18n="All categories">All categories</span><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="vx-caret"><path d="M4 6.5L8 10.5l4-4"/></svg></button><div class="vx-cat-panel" id="vxCatPanel" data-cat-panel hidden><a href="/Products" data-cat-all="1" class="is-active"><span data-i18n="All products">All products</span></a>@foreach (var category in menuCategories)
+            {<a href="/Products?category=@category.Name" data-category="@category.Name"><span data-i18n="@category.Name">@category.Name</span></a>}</div></li>
+            <li><a href="/" data-nav="home"><span data-i18n="Home">Home</span></a></li>
+            <li><a href="/Offers" data-nav="offers"><span data-i18n="Special offers">Special offers</span></a></li>
+            @foreach (var category in menuCategories)
+            {
+                <li><a href="/Products?category=@category.Name" data-category="@category.Name"><span data-i18n="@category.Name"><span data-i18n="@category.Name">@category.Name</span></span></a></li>
+            }
+        </ul>
+    </nav>
+</header>
+<aside class="offcanvas offcanvas-start vx-menu" tabindex="-1" id="vxMenu" aria-label="Menu">
+    <div class="offcanvas-header">
+        <span class="vx-logo"><span class="vx-logo-mark"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.5V9m3.5 3.5V5.5m3.5 7V8m3.5 4.5V3.5"/></svg></span>Voltix</span>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <nav class="vx-side-nav mb-2" aria-label="Store">
+            <a class="vx-side-link" href="/" data-nav="home-mobile"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L8 3l5.5 4.5V13h-11z"/></svg><span data-i18n="Home">Home</span></a>
+            <a class="vx-side-link" href="/Offers" data-nav="offers-mobile"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 2.8H13v4.5L7.8 12.5 3.5 8.2z"/><circle cx="11" cy="5" r=".7"/></svg><span data-i18n="Special offers">Special offers</span></a>
+        </nav>
+        <form class="vx-search vx-search-block" role="search" action="/Products">
+            <span class="vx-search-icon"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="4.5"/><path d="M11 11l3.5 3.5"/></svg></span>
+            <input class="vx-search-input" type="search" name="q" placeholder="Search products" data-i18n-ph="Search products" aria-label="Search products">
+        </form>
+        <ul class="vx-menu-nav">
+            <li><a href="/Products" data-cat-all="1" class="is-active"><span data-i18n="All categories">All categories</span></a></li>
+            @foreach (var category in menuCategories)
+            {
+                <li><a href="/Products?category=@category.Name" data-category="@category.Name"><span data-i18n="@category.Name">@category.Name</span></a></li>
+            }
+        </ul>
+        <div class="vx-menu-tools">
+            <div class="vx-switches">
+    <div class="vx-switch" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="light" class="is-on" aria-pressed="true"><span data-i18n="Light">Light</span></button>
+        <button type="button" data-theme-set="dark" aria-pressed="false"><span data-i18n="Dark">Dark</span></button>
+    </div>
+    <div class="vx-switch" role="group" aria-label="Language">
+        <button type="button" data-lang-set="en" class="is-on" aria-pressed="true" lang="en">English</button>
+        <button type="button" data-lang-set="ar" aria-pressed="false" lang="ar">لغة عربية</button>
+    </div>
+</div>
+        </div>
+        <div class="d-grid gap-2 mt-3">
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                <a class="btn btn-vx-outline" href="/Profile"><span data-i18n="My account">My account</span></a>
+                <form method="post" action="/Account/Logout">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-vx w-100"><span data-i18n="Log out">Log out</span></button>
+                </form>
+            }
+            else
+            {
+                <a class="btn btn-vx-outline" href="/Account/Login"><span data-i18n="Log in">Log in</span></a>
+                <a class="btn btn-vx" href="/Account/Register"><span data-i18n="Sign up">Sign up</span></a>
+            }
+        </div>
+    </div>
+</aside>
+<main id="main">
+    @if (TempData["Done"] != null)
+    {
+        <div class="container-xl mt-3"><div class="alert alert-success mb-0">@TempData["Done"]</div></div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="container-xl mt-3"><div class="alert alert-danger mb-0">@TempData["Error"]</div></div>
+    }
+@RenderBody()
+</main>
+<footer class="vx-footer">
+    <div class="container-xl">
+        <div class="row g-4">
+            <div class="col-12 col-lg-5">
+                <span class="vx-logo"><span class="vx-logo-mark"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.5V9m3.5 3.5V5.5m3.5 7V8m3.5 4.5V3.5"/></svg></span>Voltix</span>
+                <p class="vx-footer-note"><span data-i18n="Laptops, desktops, monitors, phones and audio, clearly described and fairly priced.">Laptops, desktops, monitors, phones and audio, clearly described and fairly priced.</span></p>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h4><span data-i18n="Shop">Shop</span></h4>
+                <ul>
+                <li><a href="/Products?category=Laptops"><span data-i18n="Laptops">Laptops</span></a></li>
+                <li><a href="/Products?category=Desktops"><span data-i18n="Desktops">Desktops</span></a></li>
+                <li><a href="/Products?category=Monitors"><span data-i18n="Monitors">Monitors</span></a></li>
+                <li><a href="/Products?category=Smartphones"><span data-i18n="Smartphones">Smartphones</span></a></li>
+                <li><a href="/Products?category=Tablets"><span data-i18n="Tablets">Tablets</span></a></li>
+                <li><a href="/Products?category=Audio"><span data-i18n="Audio">Audio</span></a></li>
+                <li><a href="/Products?category=Accessories"><span data-i18n="Accessories">Accessories</span></a></li>
+                <li><a href="/Products?category=Storage"><span data-i18n="Storage">Storage</span></a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h4><span data-i18n="Help">Help</span></h4>
+                <ul>
+                <li><a href="#"><span data-i18n="Delivery">Delivery</span></a></li>
+                <li><a href="#"><span data-i18n="Returns">Returns</span></a></li>
+                <li><a href="#"><span data-i18n="Payment">Payment</span></a></li>
+                <li><a href="#"><span data-i18n="Contact us">Contact us</span></a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-3">
+                <h4><span data-i18n="Account">Account</span></h4>
+                <ul>
+                <li><a href="/Account/Login"><span data-i18n="Sign in">Sign in</span></a></li>
+                <li><a href="/Account/Register"><span data-i18n="Create account">Create account</span></a></li>
+                <li><a href="/Orders"><span data-i18n="My orders">My orders</span></a></li>
+                <li><a href="/Wishlist"><span data-i18n="Wishlist">Wishlist</span></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="vx-footer-legal">
+            <div class="d-flex flex-column gap-1">
+                <span><span data-i18n="© 2026 Voltix, Cairo">© 2026 Voltix, Cairo</span></span>
+                <span><span data-i18n="Cash on delivery">Cash on delivery</span></span>
+            </div>
+            <div class="vx-switches">
+    <div class="vx-switch" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="light" class="is-on" aria-pressed="true"><span data-i18n="Light">Light</span></button>
+        <button type="button" data-theme-set="dark" aria-pressed="false"><span data-i18n="Dark">Dark</span></button>
+    </div>
+    <div class="vx-switch" role="group" aria-label="Language">
+        <button type="button" data-lang-set="en" class="is-on" aria-pressed="true" lang="en">English</button>
+        <button type="button" data-lang-set="ar" aria-pressed="false" lang="ar">عربي</button>
+    </div>
+</div>
+        </div>
+    </div>
+</footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/i18n.js"></script>
+    <script src="/assets/js/voltix.js"></script>
+    <script src="/js/site.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
