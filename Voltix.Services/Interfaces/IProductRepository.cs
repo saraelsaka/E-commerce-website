@@ -8,6 +8,8 @@ namespace Voltix.Services.Interfaces
         List<Product> GetNewest(int count);
         List<Product> GetBestSellers(int count);
         List<Product> GetByHomeSection(string code);
+        List<Product> GetBestSellersBySales(int count);
+        List<int> GetBuyerIds(int productId);
         List<Product> Search(string? category, string? search, string? brand);
         List<Product> GetLowStock(int limit);
         List<Product> GetOffers();

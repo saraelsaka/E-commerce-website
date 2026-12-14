@@ -29,7 +29,13 @@
                             if (order.Status.Name == "Cancelled") { badge = "badge badge-vx-red"; }
                             <tr data-status="@order.Status.Name.ToLower()">
                                 <td data-label="Order"><strong>@order.OrderNumber</strong></td>
-                                <td data-label="Customer">@order.RecipientName</td>
+                                <td data-label="Customer">
+                                    <strong>@order.RecipientName</strong>
+                                    @if (order.User != null)
+                                    {
+                                        <em class="vx-muted small d-block">@order.User.FirstName @order.User.LastName · @order.User.Email</em>
+                                    }
+                                </td>
                                 <td data-label="Date"><span class="vx-num">@order.PlacedAt.ToString("d MMM yyyy")</span></td>
                                 <td data-label="Payment"><span data-i18n="@order.PaymentMethod.Name">@order.PaymentMethod.Name</span></td>
                                 <td data-label="Status"><span class="@badge"><span data-i18n="@order.Status.Name">@order.Status.Name</span></span></td>

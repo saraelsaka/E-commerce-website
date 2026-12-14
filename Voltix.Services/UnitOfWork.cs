@@ -19,6 +19,7 @@ namespace Voltix.Services
             Addresses = new AddressRepository(db);
             Wishlist = new WishlistRepository(db);
             PromoCodes = new PromoCodeRepository(db);
+            ContactMessages = new ContactRepository(db);
         }
 
         public IProductRepository Products { get; private set; }
@@ -29,6 +30,7 @@ namespace Voltix.Services
         public IAddressRepository Addresses { get; private set; }
         public IWishlistRepository Wishlist { get; private set; }
         public IPromoCodeRepository PromoCodes { get; private set; }
+        public IContactRepository ContactMessages { get; private set; }
 
         public int Save()
         {

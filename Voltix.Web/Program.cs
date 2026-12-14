@@ -66,6 +66,9 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// an address that does not exist shows the store's own page, not the browser's
+app.UseStatusCodePagesWithReExecute("/Home/NotFound");
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();

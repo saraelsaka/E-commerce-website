@@ -21,7 +21,8 @@ namespace Voltix.Web.Controllers
         {
             var model = new HomeViewModel();
             model.NewArrivals = _unitOfWork.Products.GetByHomeSection("new-arrivals");
-            model.BestSellers = _unitOfWork.Products.GetByHomeSection("best-sellers");
+            // best sellers are the products customers actually bought, not a fixed list
+            model.BestSellers = _unitOfWork.Products.GetBestSellersBySales(8);
 
             // if a shelf comes back empty we still show something
             if (model.NewArrivals.Count == 0)
@@ -32,6 +33,11 @@ namespace Voltix.Web.Controllers
             if (model.BestSellers.Count == 0)
             {
                 model.BestSellers = _unitOfWork.Products.GetBestSellers(8);
+            }
+
+            if (model.BestSellers.Count == 0)
+            {
+                model.BestSellers = _unitOfWork.Products.GetByHomeSection("best-sellers");
             }
 
             model.Categories = _unitOfWork.Categories.GetForMenu();
@@ -66,6 +72,14 @@ namespace Voltix.Web.Controllers
             }
 
             return View(model);
+        }
+
+        // the page a visitor lands on when an address does not exist
+        [Route("/Home/NotFound")]
+        public IActionResult NotFoundPage()
+        {
+            Response.StatusCode = 404;
+            return View("NotFound");
         }
 
         public IActionResult Error()

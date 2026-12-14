@@ -1,0 +1,44 @@
+@model ContactViewModel
+@{
+    ViewData["Title"] = "Contact us";
+}
+
+    <div class="container-xl vx-main">
+        <ul class="vx-crumbs"><li><a href="/"><span data-i18n="Home">Home</span></a></li><li><span data-i18n="Contact us">Contact us</span></li></ul>
+        <h1><span data-i18n="Contact us">Contact us</span></h1>
+        <div class="row g-3 mt-1">
+            <div class="col-12 col-lg-7">
+                @if (TempData["Done"] != null)
+                {
+                    <div class="vx-note is-ok"><span data-i18n="@TempData["Done"]">@TempData["Done"]</span></div>
+                }
+                <form class="vx-panel" method="post" action="/Contact">
+                    @Html.AntiForgeryToken()
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" asp-for="Name"><span data-i18n="Your name">Your name</span></label>
+                            <input class="form-control" asp-for="Name" type="text" autocomplete="name">
+                            <span class="text-danger small" asp-validation-for="Name"></span>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" asp-for="Email"><span data-i18n="Your email">Your email</span></label>
+                            <input class="form-control" asp-for="Email" type="email" autocomplete="email">
+                            <span class="text-danger small" asp-validation-for="Email"></span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" asp-for="Message"><span data-i18n="Your message">Your message</span></label>
+                        <textarea class="form-control" asp-for="Message" rows="6" maxlength="2000"></textarea>
+                        <span class="text-danger small" asp-validation-for="Message"></span>
+                    </div>
+                    <button type="submit" class="btn btn-vx"><span data-i18n="Send message">Send message</span></button>
+                </form>
+            </div>
+            <div class="col-12 col-lg-5">
+                <aside class="vx-panel">
+                    <h3><span data-i18n="How we answer">How we answer</span></h3>
+                    <p class="vx-muted mb-0"><span data-i18n="Write to us about an order, a return or a product, and the shop answers from the dashboard.">Write to us about an order, a return or a product, and the shop answers from the dashboard.</span></p>
+                </aside>
+            </div>
+        </div>
+    </div>

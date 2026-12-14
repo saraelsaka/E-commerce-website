@@ -30,6 +30,10 @@
                     <aside class="vx-panel">
                         <h3><span data-i18n="Customer">Customer</span></h3>
                         <p class="vx-muted mb-0">@Model.RecipientName<br>@Model.Street<br>@Model.City<br>@Model.Phone</p>
+                        @if (Model.User != null)
+                        {
+                            <p class="vx-muted small mb-0 mt-2"><span data-i18n="Account">Account</span>: @Model.User.FirstName @Model.User.LastName · @Model.User.Email</p>
+                        }
                         <h3 class="mt-3"><span data-i18n="Payment">Payment</span></h3>
                         <p class="vx-muted mb-0"><span data-i18n="@Model.PaymentMethod.Name">@Model.PaymentMethod.Name</span></p>
                         <h3 class="mt-3"><span data-i18n="Status">Status</span></h3>

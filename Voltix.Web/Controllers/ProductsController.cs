@@ -77,6 +77,8 @@ namespace Voltix.Web.Controllers
 
             ViewBag.Wishlisted = false;
             ViewBag.Reviews = _unitOfWork.Products.GetReviews(id);
+            // who has an order with this product, for the verified badge on a review
+            ViewBag.BuyerIds = _unitOfWork.Products.GetBuyerIds(id);
             ViewBag.MyRating = 0;
 
             var userId = CurrentUserId();

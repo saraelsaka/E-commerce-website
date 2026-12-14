@@ -49,6 +49,55 @@ namespace Voltix.Services.Repositories
                 .ToList();
         }
 
+        // the units actually sold, taken from the order lines of orders that were not
+        // cancelled, so the shelf follows what customers bought
+        public List<Product> GetBestSellersBySales(int count)
+        {
+            var sold = _db.OrderItems
+                .Include(i => i.Order)
+                .ThenInclude(o => o.Status)
+                .Where(i => i.Order.Status.Name != "Cancelled")
+                .GroupBy(i => i.ProductId)
+                .Select(g => new { ProductId = g.Key, Units = g.Sum(i => i.Quantity) })
+                .OrderByDescending(x => x.Units)
+                .Take(count)
+                .ToList();
+
+            var ids = sold.Select(x => x.ProductId).ToList();
+
+            var products = _db.Products
+                .Include(p => p.Category)
+                .Include(p => p.Brand)
+                .Include(p => p.Images)
+                .Where(p => p.IsActive && ids.Contains(p.ProductId))
+                .ToList();
+
+            // keep the order the sales came in
+            var ordered = new List<Product>();
+            foreach (var row in sold)
+            {
+                var match = products.FirstOrDefault(p => p.ProductId == row.ProductId);
+                if (match != null)
+                {
+                    ordered.Add(match);
+                }
+            }
+
+            return ordered;
+        }
+
+        // the customers who have an order with this product, for the verified badge
+        public List<int> GetBuyerIds(int productId)
+        {
+            return _db.OrderItems
+                .Include(i => i.Order)
+                .ThenInclude(o => o.Status)
+                .Where(i => i.ProductId == productId && i.Order.Status.Name != "Cancelled")
+                .Select(i => i.Order.UserId)
+                .Distinct()
+                .ToList();
+        }
+
         public List<Product> GetByHomeSection(string code)
         {
             return _db.HomeSectionItems

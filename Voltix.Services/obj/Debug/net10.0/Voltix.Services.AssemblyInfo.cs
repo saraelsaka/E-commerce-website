@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Voltix.Services")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ffda5b3777ae4fd089815082e669d1e5bc1b396a")]
 [assembly: System.Reflection.AssemblyProductAttribute("Voltix.Services")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Voltix.Services")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

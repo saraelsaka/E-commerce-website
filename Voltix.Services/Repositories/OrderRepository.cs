@@ -110,6 +110,30 @@ namespace Voltix.Services.Repositories
             return _db.Orders.Count();
         }
 
+        // The numbers read VTX-2312, VTX-2498 and so on, and OrderNumber is unique.
+        // Counting the rows would hand out a number that is already taken as soon as
+        // one order is missing from the middle, so the highest number is used.
+        public string NextOrderNumber()
+        {
+            var numbers = _db.Orders.Select(o => o.OrderNumber).ToList();
+
+            int highest = 1000;
+
+            foreach (var number in numbers)
+            {
+                if (number.StartsWith("VTX-"))
+                {
+                    int value;
+                    if (int.TryParse(number.Substring(4), out value) && value > highest)
+                    {
+                        highest = value;
+                    }
+                }
+            }
+
+            return "VTX-" + (highest + 1);
+        }
+
         public decimal GetRevenue()
         {
             // cancelled orders are not money the shop made

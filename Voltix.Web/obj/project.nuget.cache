@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "UGly05LWVKI=",
+  "dgSpecHash": "nk0yuf7biAQ=",
   "success": true,
-  "projectFilePath": "D:\\Desktop\\Voltix-Complete\\Voltix-Latest-Source\\Voltix.Web\\Voltix.Web.csproj",
+  "projectFilePath": "C:\\Users\\hp\\source\\repos\\E-commerce-website\\Voltix.Web\\Voltix.Web.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\hp\\.nuget\\packages\\azure.core\\1.50.0\\azure.core.1.50.0.nupkg.sha512",
     "C:\\Users\\hp\\.nuget\\packages\\azure.identity\\1.17.1\\azure.identity.1.17.1.nupkg.sha512",

@@ -39,6 +39,7 @@ public class VoltixDbContext : IdentityDbContext<ApplicationUser, IdentityRole<i
     public DbSet<StockMovement> StockMovements => Set<StockMovement>();
     public DbSet<ProductReview> ProductReviews => Set<ProductReview>();
     public DbSet<PromoCode> PromoCodes => Set<PromoCode>();
+    public DbSet<ContactMessage> ContactMessages => Set<ContactMessage>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

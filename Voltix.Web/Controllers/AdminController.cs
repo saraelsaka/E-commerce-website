@@ -19,6 +19,14 @@ namespace Voltix.Web.Controllers
             _users = users;
         }
 
+        // the messages visitors send from the Contact us page
+        public IActionResult Messages()
+        {
+            var messages = _unitOfWork.ContactMessages.GetAll();
+            ViewBag.Active = "Messages";
+            return View(messages);
+        }
+
         public IActionResult Index()
         {
             var model = new AdminDashboardViewModel();

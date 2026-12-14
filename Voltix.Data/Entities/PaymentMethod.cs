@@ -1,6 +1,6 @@
 namespace Voltix.Data.Entities;
 
-/// <summary>Cash on delivery, InstaPay, VISA (the card route through Stripe).</summary>
+/// <summary>How an order is paid. The shop takes cash on delivery only.</summary>
 public class PaymentMethod
 {
     public int PaymentMethodId { get; set; }

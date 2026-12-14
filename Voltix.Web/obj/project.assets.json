@@ -3186,11 +3186,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Desktop\\Voltix-Complete\\Voltix-Latest-Source\\Voltix.Web\\Voltix.Web.csproj",
+      "projectUniqueName": "C:\\Users\\hp\\source\\repos\\E-commerce-website\\Voltix.Web\\Voltix.Web.csproj",
       "projectName": "Voltix.Web",
-      "projectPath": "D:\\Desktop\\Voltix-Complete\\Voltix-Latest-Source\\Voltix.Web\\Voltix.Web.csproj",
+      "projectPath": "C:\\Users\\hp\\source\\repos\\E-commerce-website\\Voltix.Web\\Voltix.Web.csproj",
       "packagesPath": "C:\\Users\\hp\\.nuget\\packages\\",
-      "outputPath": "D:\\Desktop\\Voltix-Complete\\Voltix-Latest-Source\\Voltix.Web\\obj\\",
+      "outputPath": "C:\\Users\\hp\\source\\repos\\E-commerce-website\\Voltix.Web\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -3213,11 +3213,11 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "D:\\Desktop\\Voltix-Complete\\Voltix-Latest-Source\\Voltix.Data\\Voltix.Data.csproj": {
-              "projectPath": "D:\\Desktop\\Voltix-Complete\\Voltix-Latest-Source\\Voltix.Data\\Voltix.Data.csproj"
+            "C:\\Users\\hp\\source\\repos\\E-commerce-website\\Voltix.Data\\Voltix.Data.csproj": {
+              "projectPath": "C:\\Users\\hp\\source\\repos\\E-commerce-website\\Voltix.Data\\Voltix.Data.csproj"
             },
-            "D:\\Desktop\\Voltix-Complete\\Voltix-Latest-Source\\Voltix.Services\\Voltix.Services.csproj": {
-              "projectPath": "D:\\Desktop\\Voltix-Complete\\Voltix-Latest-Source\\Voltix.Services\\Voltix.Services.csproj"
+            "C:\\Users\\hp\\source\\repos\\E-commerce-website\\Voltix.Services\\Voltix.Services.csproj": {
+              "projectPath": "C:\\Users\\hp\\source\\repos\\E-commerce-website\\Voltix.Services\\Voltix.Services.csproj"
             }
           }
         }

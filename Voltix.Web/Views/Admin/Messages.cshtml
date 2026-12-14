@@ -1,0 +1,39 @@
+@model List<ContactMessage>
+@{
+    ViewData["Title"] = "Messages";
+    Layout = "_AdminLayout";
+    ViewBag.Active = "Messages";
+}
+
+            @if (Model.Count == 0)
+            {
+                <div class="vx-panel"><p class="vx-muted mb-0"><span data-i18n="No messages yet.">No messages yet.</span></p></div>
+            }
+            else
+            {
+                <div class="vx-panel is-flush">
+                    <div class="vx-scroll">
+                        <table class="vx-table vx-table-stack">
+                            <thead>
+                                <tr>
+                                    <th scope="col"><span data-i18n="From">From</span></th>
+                                    <th scope="col"><span data-i18n="Email">Email</span></th>
+                                    <th scope="col"><span data-i18n="Date">Date</span></th>
+                                    <th scope="col"><span data-i18n="Message">Message</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            @foreach (var message in Model)
+                            {
+                                <tr>
+                                    <td data-label="From"><strong>@message.Name</strong></td>
+                                    <td data-label="Email">@message.Email</td>
+                                    <td data-label="Date"><span class="vx-num">@message.CreatedAt.ToString("d MMM yyyy")</span></td>
+                                    <td data-label="Message">@message.Message</td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }

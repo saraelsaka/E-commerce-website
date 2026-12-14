@@ -16,6 +16,7 @@ namespace Voltix.Services.Interfaces
         void Add(Order order);
         void AddStatusHistory(OrderStatusHistory history);
         int Count();
+        string NextOrderNumber();
         decimal GetRevenue();
     }
 }

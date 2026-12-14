@@ -10,6 +10,7 @@ namespace Voltix.Services.Interfaces
         IAddressRepository Addresses { get; }
         IWishlistRepository Wishlist { get; }
         IPromoCodeRepository PromoCodes { get; }
+        IContactRepository ContactMessages { get; }
 
         int Save();
         Task<int> SaveAsync();

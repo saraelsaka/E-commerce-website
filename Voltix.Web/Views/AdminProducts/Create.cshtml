@@ -9,7 +9,7 @@
     string FormAction = "/AdminProducts/Create";
 }
 
-            <form class="row g-3" method="post" action="@FormAction">
+            <form class="row g-3" method="post" action="@FormAction" enctype="multipart/form-data">
                 @Html.AntiForgeryToken()
                 <input type="hidden" asp-for="ProductId" />
                 <div class="col-12 col-lg-8">
@@ -63,11 +63,14 @@
                     <aside class="vx-panel">
                         <h3><span data-i18n="Product image">Product image</span></h3>
                         <div class="mb-2">
-                            <label class="form-label" asp-for="ImageUrl"><span data-i18n="Image file">Image file</span></label>
-                            <input class="form-control" asp-for="ImageUrl" type="text" placeholder="assets/img/p-hp-omnibook-3.jpg">
-                            <span class="vx-muted small">أدخل مسار صورة موجودة في المجلد assets/img.</span>
+                            <label class="form-label" asp-for="ImageFile"><span data-i18n="Image file">Image file</span></label>
+                            <input class="form-control" asp-for="ImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                            <span class="text-danger small" asp-validation-for="ImageFile"></span>
+                            <span class="vx-muted small"><span data-i18n="Pick a picture from your device. JPG, PNG, WEBP or GIF, up to 2 MB.">Pick a picture from your device. JPG, PNG, WEBP or GIF, up to 2 MB.</span></span>
                         </div>
-                        <div class="vx-upload-preview"><img src="/assets/img/p-hp-omnibook-3.jpg" alt="Product photo on a plain background"></div>
+                        <div class="vx-upload-preview">
+                            <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "/assets/img/p-hp-omnibook-3.jpg" : "/" + Model.ImageUrl)" alt="Product photo on a plain background">
+                        </div>
                     </aside>
                 </div>
                 <div class="col-12">

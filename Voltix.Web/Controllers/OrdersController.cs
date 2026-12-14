@@ -8,6 +8,7 @@ using Voltix.Web.Helpers;
 
 namespace Voltix.Web.Controllers
 {
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     [Authorize]
     public class OrdersController : Controller
     {
@@ -170,7 +171,7 @@ namespace Voltix.Web.Controllers
 
             bool isCard = paymentMethod.Name.ToLower().Contains("visa");
 
-            string orderNumber = "VTX-" + (1000 + _unitOfWork.Orders.Count() + 1);
+            string orderNumber = _unitOfWork.Orders.NextOrderNumber();
             string sessionUrl = "";
 
             if (isCard)

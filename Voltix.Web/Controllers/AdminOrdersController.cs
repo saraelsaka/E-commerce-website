@@ -6,6 +6,9 @@ using Voltix.Web.Helpers;
 
 namespace Voltix.Web.Controllers
 {
+    // the list must show the order that was placed a minute ago, so the browser is
+    // never allowed to hand back an older copy of these pages
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     [Authorize(Roles = "Admin")]
     public class AdminOrdersController : Controller
     {

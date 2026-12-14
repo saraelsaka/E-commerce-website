@@ -93,9 +93,8 @@
                     }
                     <div class="vx-sum-row is-total"><span><span data-i18n="Total">Total</span></span><span data-total><span class="vx-num">@Model.Total.ToString("N0") LE</span></span></div>
                     <div class="vx-promo">
-                        <label class="form-label" for="promo-code"><span data-i18n="Discount code">Discount code</span></label>
                         <div class="vx-promo-row">
-                            <input class="form-control" id="promo-code" name="PromoCode" type="text" value="@Model.PromoCode" maxlength="30" placeholder="WELCOME10" autocomplete="off">
+                            <input class="form-control" id="promo-code" name="PromoCode" type="text" value="@Model.PromoCode" maxlength="30" placeholder="Your coupon" data-i18n-ph="Your coupon" autocomplete="off">
                             <button type="submit" class="btn btn-vx-outline" name="ApplyOnly" value="true"><span data-i18n="Apply code">Apply code</span></button>
                         </div>
                         @if (!string.IsNullOrEmpty(Model.PromoMessage))

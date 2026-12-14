@@ -27,6 +27,10 @@ namespace Voltix.Web.ViewModels
 
         public string? Description { get; set; }
 
+        /// <summary>The path already saved for the product, shown as the preview.</summary>
         public string? ImageUrl { get; set; }
+
+        /// <summary>The picture the admin picks from their own machine.</summary>
+        public IFormFile? ImageFile { get; set; }
     }
 }

@@ -11,10 +11,62 @@ namespace Voltix.Web.Controllers
     public class AdminProductsController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IWebHostEnvironment _env;
 
-        public AdminProductsController(IUnitOfWork unitOfWork)
+        public AdminProductsController(IUnitOfWork unitOfWork, IWebHostEnvironment env)
         {
             _unitOfWork = unitOfWork;
+            _env = env;
+        }
+
+        // 2 MB is plenty for a product photo and keeps the request small
+        private const long MaxImageBytes = 2 * 1024 * 1024;
+
+        private static readonly string[] AllowedImageTypes = { ".jpg", ".jpeg", ".png", ".webp", ".gif" };
+
+        /// <summary>
+        /// Copies the picture the admin picked into wwwroot/assets/img/uploads under a
+        /// name of its own, and returns the path the product row keeps.
+        /// Returns null and adds a model error when the file is the wrong kind or too big.
+        /// </summary>
+        private string? SaveProductImage(IFormFile? file)
+        {
+            if (file == null || file.Length == 0)
+            {
+                return null;
+            }
+
+            string extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+
+            if (!AllowedImageTypes.Contains(extension))
+            {
+                ModelState.AddModelError("ImageFile", Messages.Pick(Request,
+                    "الملف لازم يكون صورة بصيغة jpg أو png أو webp أو gif.",
+                    "The file must be an image: jpg, png, webp or gif."));
+                return null;
+            }
+
+            if (file.Length > MaxImageBytes)
+            {
+                ModelState.AddModelError("ImageFile", Messages.Pick(Request,
+                    "حجم الصورة أكبر من 2 ميجابايت.",
+                    "The image is larger than 2 MB."));
+                return null;
+            }
+
+            string folder = Path.Combine(_env.WebRootPath, "assets", "img", "uploads");
+            Directory.CreateDirectory(folder);
+
+            // a name of its own, so two products can both have photo.jpg
+            string name = Guid.NewGuid().ToString("N") + extension;
+            string fullPath = Path.Combine(folder, name);
+
+            using (var stream = new FileStream(fullPath, FileMode.Create))
+            {
+                file.CopyTo(stream);
+            }
+
+            return "assets/img/uploads/" + name;
         }
 
         private void FillLists()
@@ -58,14 +110,29 @@ namespace Voltix.Web.Controllers
             product.IsActive = true;
             product.CreatedAt = DateTime.Now;
 
+            string? uploaded = SaveProductImage(model.ImageFile);
+
+            if (uploaded == null && ModelState.IsValid == false)
+            {
+                FillLists();
+                return View(model);
+            }
+
             _unitOfWork.Products.Add(product);
             _unitOfWork.Save();
 
-            if (!string.IsNullOrWhiteSpace(model.ImageUrl))
+            string? path = uploaded;
+
+            if (path == null && !string.IsNullOrWhiteSpace(model.ImageUrl))
+            {
+                path = model.ImageUrl;
+            }
+
+            if (!string.IsNullOrWhiteSpace(path))
             {
                 var image = new ProductImage();
                 image.ProductId = product.ProductId;
-                image.Url = model.ImageUrl;
+                image.Url = path;
                 image.AltText = product.Name;
                 image.IsPrimary = true;
                 image.SortOrder = 1;
@@ -137,15 +204,30 @@ namespace Voltix.Web.Controllers
 
             _unitOfWork.Products.Update(product);
 
+            string? uploaded = SaveProductImage(model.ImageFile);
+
+            if (uploaded == null && ModelState.IsValid == false)
+            {
+                FillLists();
+                return View(model);
+            }
+
             var image = product.Images.OrderBy(i => i.SortOrder).FirstOrDefault();
 
-            if (!string.IsNullOrWhiteSpace(model.ImageUrl))
+            string? path = uploaded;
+
+            if (path == null && !string.IsNullOrWhiteSpace(model.ImageUrl))
+            {
+                path = model.ImageUrl;
+            }
+
+            if (!string.IsNullOrWhiteSpace(path))
             {
                 if (image == null)
                 {
                     image = new ProductImage();
                     image.ProductId = product.ProductId;
-                    image.Url = model.ImageUrl;
+                    image.Url = path;
                     image.AltText = product.Name;
                     image.IsPrimary = true;
                     image.SortOrder = 1;
@@ -153,7 +235,7 @@ namespace Voltix.Web.Controllers
                 }
                 else
                 {
-                    image.Url = model.ImageUrl;
+                    image.Url = path;
                 }
             }
 

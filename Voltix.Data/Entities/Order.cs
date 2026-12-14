@@ -11,7 +11,7 @@ public class Order
     public int StatusId { get; set; }
     public int PaymentMethodId { get; set; }
 
-    /// <summary>The InstaPay transfer reference, when that is how it was paid.</summary>
+    /// <summary>The transfer reference, when the order was paid by transfer.</summary>
     public string? PaymentReference { get; set; }
 
     /// <summary>The Stripe PaymentIntent id, when the order was paid by card.</summary>

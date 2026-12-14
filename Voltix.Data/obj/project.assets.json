@@ -4126,11 +4126,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Desktop\\Voltix-Complete\\Voltix-Latest-Source\\Voltix.Data\\Voltix.Data.csproj",
+      "projectUniqueName": "C:\\Users\\hp\\source\\repos\\E-commerce-website\\Voltix.Data\\Voltix.Data.csproj",
       "projectName": "Voltix.Data",
-      "projectPath": "D:\\Desktop\\Voltix-Complete\\Voltix-Latest-Source\\Voltix.Data\\Voltix.Data.csproj",
+      "projectPath": "C:\\Users\\hp\\source\\repos\\E-commerce-website\\Voltix.Data\\Voltix.Data.csproj",
       "packagesPath": "C:\\Users\\hp\\.nuget\\packages\\",
-      "outputPath": "D:\\Desktop\\Voltix-Complete\\Voltix-Latest-Source\\Voltix.Data\\obj\\",
+      "outputPath": "C:\\Users\\hp\\source\\repos\\E-commerce-website\\Voltix.Data\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

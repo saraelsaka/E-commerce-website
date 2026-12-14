@@ -15,8 +15,25 @@ namespace Voltix.Data.Seed;
 /// </summary>
 public static class DbSeeder
 {
-    /// <summary>Every seeded account uses this password.</summary>
+    /// <summary>The password the demo accounts are seeded with.</summary>
     public const string DemoPassword = "Voltix@2026";
+
+    /// <summary>
+    /// The password the admin account is created with. A host sets VOLTIX_ADMIN_PASSWORD
+    /// in its environment variables before the first visit, so the demo password never
+    /// protects a public site. When it is not set, the demo password is used.
+    /// </summary>
+    private static string AdminPassword()
+    {
+        string? fromEnvironment = Environment.GetEnvironmentVariable("VOLTIX_ADMIN_PASSWORD");
+
+        if (!string.IsNullOrWhiteSpace(fromEnvironment))
+        {
+            return fromEnvironment;
+        }
+
+        return DemoPassword;
+    }
 
     private static readonly (int SeedId, string First, string Last, string Email, string Phone, string Role)[] Users =
     {
@@ -40,9 +57,12 @@ public static class DbSeeder
 
         await SeedRolesAsync(roles);
         await SeedLookupsAsync(db, ct);
+        await KeepOnlyLivePaymentMethodsAsync(db, ct);
         var people = await SeedUsersAsync(users);
         var products = await SeedCatalogueAsync(db, ct);
         await SeedDemoShoppingAsync(db, people, products, ct);
+        await SeedReviewsAsync(db, people, products, ct);
+        await RecalculateAllRatingsAsync(db, ct);
     }
 
     private static async Task SeedRolesAsync(RoleManager<IdentityRole<int>> roles)
@@ -100,6 +120,47 @@ public static class DbSeeder
         await db.SaveChangesAsync(ct);
     }
 
+    /// <summary>
+    /// The shop takes cash on delivery only. A database that was seeded before the
+    /// other methods were dropped still has InstaPay and VISA rows and orders that
+    /// point at them, so those orders are moved to cash and the old rows are
+    /// deleted. Running it again changes nothing.
+    /// </summary>
+    private static async Task KeepOnlyLivePaymentMethodsAsync(VoltixDbContext db, CancellationToken ct)
+    {
+        var cash = await db.PaymentMethods.FirstOrDefaultAsync(p => p.Name == "Cash on delivery", ct);
+
+        if (cash == null)
+        {
+            return;
+        }
+
+        var others = await db.PaymentMethods
+            .Where(p => p.PaymentMethodId != cash.PaymentMethodId)
+            .ToListAsync(ct);
+
+        if (others.Count == 0)
+        {
+            return;
+        }
+
+        var ids = others.Select(p => p.PaymentMethodId).ToList();
+        var orders = await db.Orders.Where(o => ids.Contains(o.PaymentMethodId)).ToListAsync(ct);
+
+        foreach (var order in orders)
+        {
+            order.PaymentMethodId = cash.PaymentMethodId;
+            // a card or transfer reference would claim a payment that never happened
+            order.PaymentReference = null;
+            order.StripePaymentIntentId = null;
+        }
+
+        await db.SaveChangesAsync(ct);
+
+        db.PaymentMethods.RemoveRange(others);
+        await db.SaveChangesAsync(ct);
+    }
+
     private static async Task<Dictionary<int, ApplicationUser>> SeedUsersAsync(UserManager<ApplicationUser> users)
     {
         var map = new Dictionary<int, ApplicationUser>();
@@ -125,7 +186,9 @@ public static class DbSeeder
                 CreatedAt = DateTime.UtcNow
             };
 
-            var created = await users.CreateAsync(user, DemoPassword);
+            string password = seed.Role == "Admin" ? AdminPassword() : DemoPassword;
+
+            var created = await users.CreateAsync(user, password);
             if (!created.Succeeded)
             {
                 throw new InvalidOperationException(
@@ -259,6 +322,95 @@ public static class DbSeeder
         return products;
     }
 
+    /// <summary>
+    /// Three reviews for every product, from three different customers, so the
+    /// review list under a product is never empty on a fresh database.
+    /// </summary>
+    private static async Task SeedReviewsAsync(VoltixDbContext db, Dictionary<int, ApplicationUser> people,
+                                               Dictionary<int, Product> products, CancellationToken ct)
+    {
+        if (await db.ProductReviews.AnyAsync(ct))
+        {
+            return;
+        }
+
+        // who bought what, so the first review of a product can come from a customer
+        // who really has that product in an order: that is what the badge shows
+        var buyers = await db.OrderItems
+            .Include(i => i.Order)
+            .ThenInclude(o => o.Status)
+            .Where(i => i.Order.Status.Name != "Cancelled")
+            .Select(i => new { i.ProductId, i.Order.UserId })
+            .ToListAsync(ct);
+
+        int reviewer = 1;
+
+        foreach (var product in products.Values)
+        {
+            var used = new HashSet<int>();
+
+            var buyer = buyers
+                .Where(b => b.ProductId == product.ProductId)
+                .Select(b => b.UserId)
+                .Distinct()
+                .Select(id => people.Values.FirstOrDefault(u => u.Id == id))
+                .FirstOrDefault(u => u != null);
+
+            for (int i = 0; i < 3; i++)
+            {
+                var entry = CatalogueSeed.ReviewPool[(product.ProductId + i * 4) % CatalogueSeed.ReviewPool.Length];
+
+                ApplicationUser? user = null;
+
+                if (i == 0 && buyer != null && used.Add(buyer.Id))
+                {
+                    user = buyer;
+                }
+
+                while (user == null)
+                {
+                    var candidate = people[reviewer];
+                    reviewer = reviewer % 9 + 1;
+
+                    if (used.Add(candidate.Id))
+                    {
+                        user = candidate;
+                    }
+                }
+
+                db.ProductReviews.Add(new ProductReview
+                {
+                    Product = product,
+                    User = user,
+                    Rating = entry.Rating,
+                    Comment = entry.Comment,
+                    CreatedAt = DateTime.UtcNow.AddDays(-(3 + i * 11 + product.ProductId % 9))
+                });
+            }
+        }
+
+        await db.SaveChangesAsync(ct);
+    }
+
+    /// <summary>
+    /// The average and the count on a product row are what the cards show, so they
+    /// are worked out from the review rows instead of being typed in by hand.
+    /// </summary>
+    private static async Task RecalculateAllRatingsAsync(VoltixDbContext db, CancellationToken ct)
+    {
+        var products = await db.Products.Include(p => p.Reviews).ToListAsync(ct);
+
+        foreach (var product in products)
+        {
+            product.ReviewCount = product.Reviews.Count;
+            product.RatingAvg = product.Reviews.Count == 0
+                ? 0
+                : Math.Round((decimal)product.Reviews.Average(r => r.Rating), 1);
+        }
+
+        await db.SaveChangesAsync(ct);
+    }
+
     private static async Task SeedDemoShoppingAsync(VoltixDbContext db,
                                                     Dictionary<int, ApplicationUser> people,
                                                     Dictionary<int, Product> products,
@@ -296,16 +448,13 @@ public static class DbSeeder
                 var user = people[seed.UserId];
                 var address = await db.Addresses.FirstAsync(a => a.UserId == user.Id && a.IsDefault, ct);
                 var status = statuses[seed.Status];
-                var payment = payments[seed.Payment];
 
                 var order = new Order
                 {
                     OrderNumber = seed.Number,
                     User = user,
                     Status = status,
-                    PaymentMethod = payment,
-                    PaymentReference = seed.Reference,
-                    StripePaymentIntentId = seed.Intent,
+                    PaymentMethod = payments["Cash on delivery"],
                     RecipientName = address.RecipientName,
                     Phone = address.Phone,
                     Street = address.Street,
